@@ -199,7 +199,7 @@ public sealed class SimBench : IBenchObserver
     private double? LoopOhms()
     {
         if (!_leadsOn) return null;
-        if (_zeroBar) return 0.00002;
+        if (_zeroBar) return 0.00015;           // the ZERO pour, JIG-BOM §2.6
         if (_relay is null || _noPath) return null;
         return _relay.IsMade(_side) ? _relay.Resistance(_pole, _side) : null;
     }

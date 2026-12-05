@@ -28,7 +28,7 @@ public sealed class ContactStats
     public double MaxAbsEmfV { get; set; } = double.NaN;
     public List<string> Fails { get; } = [];
 
-    public string Name => $"P{Pole} {Side}";
+    public string Name => $"pole {Pole} {Side}";
 }
 
 /// <summary>Judgement of one relay from its contact readings plus its run summary.</summary>

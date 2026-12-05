@@ -264,7 +264,7 @@ public sealed class RelayTest(Bench bench, ResultFiles files)
         var max = made.Count > 0 ? made[^1] : double.NaN;
         var min = made.Count > 0 ? made[0] : double.NaN;
         var bad = opens > 0 || max > s.MaxContactOhms || max - min > s.MaxSpreadOhms;
-        var text = $"  P{pole} {side}  {s.CyclesPerContact} closures: median {Mohm(med)}, min {Mohm(min)}, max {Mohm(max)}" +
+        var text = $"  pole {pole} {side}  {s.CyclesPerContact} closures: median {Mohm(med)}, min {Mohm(min)}, max {Mohm(max)}" +
                    (opens > 0 ? $", OPEN {opens}x" : "");
         if (bad) _op.Bad(text); else _op.Good(text);
     }
@@ -282,8 +282,8 @@ public sealed class RelayTest(Bench bench, ResultFiles files)
         {
             var s = bench.Settings;
             var text = r.Open
-                ? $"  P{pole} {side}  {phase,-8} OPEN (2401 at compliance)"
-                : $"  P{pole} {side}  {phase,-8} R = {Mohm(r.Ohms)}   EMF = {r.EmfV * 1e6:+0.000;-0.000} µV";
+                ? $"  pole {pole} {side}  {phase,-8} OPEN (2401 at compliance)"
+                : $"  pole {pole} {side}  {phase,-8} R = {Mohm(r.Ohms)}   EMF = {r.EmfV * 1e6:+0.000;-0.000} µV";
             var bad = r.Open || r.Ohms > s.MaxContactOhms || (phase == Phase.Hot && Math.Abs(r.EmfV) > s.MaxThermalEmfV);
             if (bad) _op.Bad(text); else _op.Info(text);
         }

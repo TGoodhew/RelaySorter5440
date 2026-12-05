@@ -36,13 +36,15 @@ ones on the first relay.
 The catch is the pin numbers. The R10 and AZ420 6-pole relays put **P1 (pins 5–7) and P4 (pins 14–16)** in the two
 rows nearest the coil, and P2 (pins 8–10) in rows 3 and 4. The 2-pole relay puts pins 8–10 in rows 1 and 2, where
 the 6-pole has 14–16. So in the jig the AZ420's second pole is on the posts for socket pins 14 (NC), 15 (COM)
-and 16 (NO), and `relays.json` lists it that way. The prompts then name the posts as the silkscreen shows them.
+and 16 (NO), and `relays.json` lists it that way. The prompts give socket pin numbers, which the silkscreen shows
+beside every post, so they lead to the right posts whichever row a pole is on.
 Confirm all this with a real AZ420 in a 27E630 when the parts arrive (§5); *Check pin map* does it in one pass.
 
 The 20C251 hold-down spring is **optional**. It's sized for a 6-pole relay and won't hold a 2-pole one, and the
 socket's contacts grip the relay well enough on a bench jig. Fit it if relays work loose while the leads are moved.
 
-See [TEST-PROCESS.md](TEST-PROCESS.md) for how the jig is used, and `hookups/03-jig-and-zero.png` for the layout.
+See [TEST-PROCESS.md](TEST-PROCESS.md) for how the jig is used, and `hookups/03-jig-and-zero.png` for a sketch of the layout
+(not to scale; §2.2 has the dimensions).
 
 ![Jig and lead zero](hookups/03-jig-and-zero.png)
 
@@ -88,7 +90,7 @@ are the lid's (§2.4, *Enclosure*).
 
 | Parameter | Value |
 |---|---|
-| Size | 7.392 × 4.705 in (187.75 × 119.50 mm), the 1590D's outside size, corners rounded to 0.197 in (5 mm) radius so they don't overhang the box |
+| Size | 7.392 × 4.705 in (187.75 × 119.50 mm), the outline of the 1590D's rim, corners rounded to 0.236 in (6.0 mm) radius like the box's (§2.4, *Enclosure*) |
 | Layers | 2, FR-4 (Tg 130 °C or better) |
 | Thickness | **2.0 mm (0.079 in)**. Not 1.6 mm: the 3770 needs at least 0.070 in (§2.4). Keystone rates the test points for 0.062–0.093 in boards |
 | Copper | 1 oz (35 µm) on both layers |
@@ -198,24 +200,32 @@ That's 42 test points: 12 red, 12 yellow, 16 white, 1 orange and 1 black. Coil p
 - The stud reaches 0.80 in (20.3 mm) below the mounting face, about 0.72 in below the board. The box is 2.0 in deep
   inside, so it clears easily.
 
-**Enclosure: Hammond 1590D, item 18** (Hammond drawing 1590D). The board takes the place of the box's lid:
+**Enclosure: Hammond 1590D, item 18.** The board takes the place of the box's lid. Dimensions are from Hammond's
+1590D drawing and its STEP model (hammfg.com, `1590D.stp`), measured on the box's top face, where the board sits:
 
-- Outline: the lid's, 7.392 × 4.705 in (187.75 × 119.50 mm), §2.1. The board sits flat on the top of the box walls
-  and the six screws locate it; it has no lip.
-- Screw holes H1–H6 (§2.2): non-plated, 0.157 in (4.0 mm), the lid's hole size, for the box's own 6-32 UNC cover
-  screws. They're on a 7.008 × 4.331 in (178.00 × 110.00 mm) pattern centred on the board: four at the corners and
-  two at the middle of the long edges.
-- The supplied screws suit a 2.0 mm board: the lid flange they're made for is 1.90 mm thick, so they engage the
-  bosses by the same amount. Tighten to no more than Hammond's 50–55 cN·m (about 4.5 lbf·in); FR-4 needs no more.
-- Bottom side, rim: no copper (tracks, pads or pour) and no protruding parts within 0.200 in (5.1 mm) of the board
-  edge. The walls are about 0.09 in (2.25 mm) thick at the top; the rest is margin for tolerance. Bare copper or
-  solder must never touch the aluminium.
-- Bottom side, bosses: no copper and no parts within 0.500 in (12.7 mm) radius of each screw hole. The middle two
-  bosses stand about 0.29 in (7.4 mm) out from the inside of the long walls.
-- Top side: no parts within 0.250 in (6.4 mm) of a screw hole, so the pan heads and a screwdriver have room.
-  Silkscreen may run up to the holes.
+- Outline: the box rim's, 187.75 × 119.50 mm (7.392 × 4.705 in) with 6.0 mm (0.236 in) corner radii, so the board
+  is flush with the box all round. Hammond's own lid is 0.25 mm shorter (187.50 mm); either fits.
+- The board sits flat on the rim and on the tops of the six screw bosses, which are all at the same height. It has
+  no lip: the screws locate it.
+- Screw holes H1–H6 (§2.2): non-plated, 0.157 in (4.0 mm). From the board's centre they're at ±89.00 mm in X and
+  ±55.00 mm in Y, plus two at X = 0, Y ±55.00 mm: a 178.00 × 110.00 mm (7.008 × 4.331 in) pattern, four at the
+  corners and two at the middle of the long edges.
+- **Screws: six 6-32 UNC × 3/8 in pan-head (item 19), not the box's own.** Hammond's cover screws are 6-32 × ½ in
+  flat-head, made for the lid's 4.0 mm flange and its countersunk holes; a 2.0 mm board can't take the countersink.
+  Each boss has a plain Ø4.0 mm counterbore 3.0 mm deep, then the 6-32 thread. A 3/8 in screw through the 2.0 mm
+  board engages about 4.5 mm of thread (5–6 turns). That's within the depth Hammond's own screw reaches (8.7 mm
+  below the rim); a ½ in screw would go 2 mm past it and could bottom out. Tighten to no more than Hammond's
+  50–55 cN·m (about 4.5 lbf·in).
+- Bottom side, rim: the rim is 2.25 mm (0.089 in) wide, from 187.75 × 119.50 mm outside to 183.25 × 115.00 mm
+  inside. No copper (tracks, pads or pour) and no protruding parts within 0.200 in (5.1 mm) of the board edge: the
+  rim plus margin. Bare copper or solder must never touch the aluminium.
+- Bottom side, bosses: at the rim, each boss is a half-round lobe of 3.25 mm (0.128 in) radius around its screw
+  hole, standing in from the wall. The walls and bosses have a 2° draft, so 20 mm down a boss reaches about
+  0.7 mm further. No copper and no parts within 0.300 in (7.6 mm) of each hole's centre.
+- Top side: no parts within 0.250 in (6.4 mm) of a hole's centre, so the pan heads (0.27 in across) and a
+  screwdriver have room. Silkscreen may run up to the holes.
 - Nothing under the board comes near the floor: the socket tails reach 0.18 in, the test point legs about 0.125 in
-  and the 3770 studs and nuts 0.72 in, against 2.0 in inside depth.
+  and the 3770 studs and nuts 0.72 in, against 51.0 mm (2.008 in) inside depth.
 - The box isn't connected to any net and needs no hole, gland or earth stud.
 
 ### 2.5 Routing
@@ -273,8 +283,8 @@ The ZERO bar is copper on the board, not a separate wire:
 
 Prices are DigiKey's, read from its product pages on 2026-12-05, in USD before tax and shipping. "Unit price" is
 the price at the quantity listed (DigiKey's price breaks start at 10 for the test points), and §3.6 adds them up.
-"Status" is **OK** when a current distributor listing was found, **TBC** when the part still needs sourcing or a decision, or **TBD** for the custom
-PCB, which is still to be designed. Every TBC and TBD item is listed again in §5.
+"Status" is **OK** when a current DigiKey listing was found, or **TBD** for the custom PCB, which is still to be
+laid out. §5 lists what's still to do.
 
 ### 3.1 Sockets and hold-downs
 
@@ -324,7 +334,8 @@ for this jig.
 
 | # | Qty | Part | Description | Where | Unit price | Line total | Status |
 |---|---|---|---|---|---|---|---|
-| 18 | 1 | Hammond **1590D** | Die-cast aluminium box, 7.39 × 4.70 × 2.20 in, natural finish. The PCB (item 3) replaces its lid; comes with the six 6-32 cover screws that hold the board on. The black 1590DBK ($34.14 at DigiKey) fits the same way | [DigiKey HM154-ND](https://www.digikey.com/en/products/detail/hammond-manufacturing/1590D/131021) | $28.19 | $28.19 | OK |
+| 18 | 1 | Hammond **1590D** | Die-cast aluminium box, 7.39 × 4.70 × 2.20 in, natural finish. The PCB (item 3) replaces its lid. Its own flat-head cover screws suit only its lid; the board uses item 19 (§2.4). The black 1590DBK ($34.14 at DigiKey) fits the same way | [DigiKey HM154-ND](https://www.digikey.com/en/products/detail/hammond-manufacturing/1590D/131021) | $28.19 | $28.19 | OK |
+| 19 | 10 | Keystone **9904** | 6-32 × 3/8 in pan-head Phillips machine screw, stainless: holds the board on the box (6 used, 4 spare) | [DigiKey 36-9904-ND](https://www.digikey.com/en/products/detail/keystone-electronics/9904/317325) | $0.164 | $1.64 | OK |
 
 ### 3.5 Relay pin-outs
 
@@ -345,7 +356,7 @@ same way. The pole numbers P1…P6 are this jig's labels, not the makers'.
   but a Fluke special part could have a suppression diode, so check for one with the DMM's diode test before
   applying power.
 - **R10-E-5874-1 (6 Form C):** P1–P6.
-- **AZ-420-12-203 (2 Form C):** P1 and P2 (pins 1, 4, 5–10). Physically the 2-pole layout is the first two rows
+- **AZ-420-12-203 (2 Form C):** pins 1, 4 and 5–10; its two poles are on the jig's P1 and P4 rows. Physically the 2-pole layout is the first two rows
   of the 6-pole one, but numbered differently: row 1 is 8, 9, 5 and row 2 is 10, 6, 7, where the 6-pole has 14,
   15, 5 and 16, 6, 7. In the jig's 6-pole socket the AZ420's pins 8, 9 and 10 are therefore on socket positions 14,
   15 and 16.
@@ -365,8 +376,8 @@ DigiKey prices on 2026-12-05 for the quantities above, before tax and shipping:
 | Sockets (1 fitted + 1 spare) and hold-down spring | 1, 2 | $18.81 |
 | Board posts: test points and 3770 sense posts | 4–10 | $46.44 |
 | Leads and patch cords | 11–17 | $140.80 |
-| Enclosure, Hammond 1590D | 18 | $28.19 |
-| **DigiKey order** | | **$234.24** |
+| Enclosure (Hammond 1590D) and its screws | 18, 19 | $29.83 |
+| **DigiKey order** | | **$235.88** |
 
 This is everything needed from scratch, apart from the custom PCB (item 3) and the instruments themselves. Without the optional spring the order is $1.27 less.
 
@@ -376,25 +387,26 @@ This assumes the custom PCB (item 3, design TBD).
 
 1. **Fit the socket** flat to the board. The tails float, so seat a relay in the socket while soldering, then
    remove it (TE's caution on PC sockets).
-2. **Fit the posts** in their colours (§1) and solder them.
+2. **Fit the posts** in their colours (§1) and solder them. Fit the two 3770 sense posts, with their nuts and
+   lockwashers underneath, while the underside is still open.
 3. **Clean** the flux off with isopropyl alcohol and let the board dry fully. Flux residue causes leakage and
    thermal EMF.
-4. **Fit the board to the box.** Put the 1590D's own lid aside, set the board on the box component side up, and
-   fit the six cover screws that came with the box. Snug them; don't overtighten into the FR-4.
+4. **Fit the board to the box.** Put the 1590D's own lid and its flat-head screws aside, set the board on the box
+   component side up, and fit six 6-32 × 3/8 in pan-head screws (item 19). Snug them; don't overtighten into the
+   FR-4.
 5. **Check the jig**, in this order:
     1. *Check pin map* with a sacrificial relay of each type (TEST-PROCESS §5.5): every pole OK, and the coil found on
        its pins.
     2. Lead zero: offset under 2 µV, bar reading about 0.15 mΩ (well under the app's 1 mΩ warning).
     3. Jig qualification (TEST-PROCESS §5.4): two Quick runs with a reseat in between agree within about 1 mΩ.
 
-## 5. TBC list: items still to source or decide
+## 5. Still to do
 
 1. **Custom PCB** (item 3): lay out the board to §2, then order it. Before the
    layout is final, check on a real 27E630 which tail is which pin, and plug a real AZ420 into it: it should
    seat at the coil end, with its pins 8, 9 and 10 on socket positions 14, 15 and 16. If it doesn't fit, add a
    27E342 2-pole socket to the board for the AZ420. Also check whether a seated relay's mounting stud comes through
-   the bottom of the socket; if it does, add the clearance hole §2.4 leaves room for. Check the outline and the six
-   screw holes against a real 1590D lid too (lay the lid on a 1:1 print of the board) before ordering.
+   the bottom of the socket; if it does, add the clearance hole §2.4 leaves room for.
 
 ## 6. DigiKey BOM
 
@@ -425,4 +437,5 @@ Item 2, the hold-down spring, is optional (§3.1): remove it from the list after
 | Item 15 | 2 | 501-1398-ND | 3782-36-5 | Pomona Electronics | Minigrabber to banana lead, 36 in, green (coil) |
 | Item 16 | 1 | 501-2142-ND | 5295-36-2 | Pomona Electronics | Low thermal EMF patch cord, banana to spade lug, 36 in, red (3458A HI) |
 | Item 17 | 1 | 501-2141-ND | 5295-36-0 | Pomona Electronics | Low thermal EMF patch cord, banana to spade lug, 36 in, black (3458A LO) |
-| Item 18 | 1 | HM154-ND | 1590D | Hammond Manufacturing | Die-cast aluminium box, 7.4 x 4.7 x 2.2 in; the jig PCB is its lid (6 screws included) |
+| Item 18 | 1 | HM154-ND | 1590D | Hammond Manufacturing | Die-cast aluminium box, 7.4 x 4.7 x 2.2 in; the jig PCB is its lid |
+| Item 19 | 10 | 36-9904-ND | 9904 | Keystone Electronics | Screw, 6-32 x 3/8 in, pan head Phillips, stainless (board to box; 6 used) |

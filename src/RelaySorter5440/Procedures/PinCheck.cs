@@ -78,7 +78,7 @@ public sealed class PinCheck(Bench bench, RelayCatalog catalog)
         var t = new Table().Border(TableBorder.Rounded)
             .AddColumn(finding ? "Frame position" : "Pole").AddColumn("COM").AddColumn("NC").AddColumn("NO");
         for (var i = 0; i < map.Count; i++)
-            t.AddRow($"P{i + 1}", Markup.Escape(map[i].Com), Markup.Escape(type.HasNc ? map[i].Nc : "—"), Markup.Escape(map[i].No));
+            t.AddRow(finding ? $"P{i + 1}" : $"{i + 1}", Markup.Escape(map[i].Com), Markup.Escape(type.HasNc ? map[i].Nc : "—"), Markup.Escape(map[i].No));
         _op.Info($"What {catalog.FilePath} says for {type.Id}:");
         _op.Show(t);
         _op.Info($"Coil pins: {(type.CoilPins is { Count: > 0 } c ? string.Join(" and ", c) : "not listed")}.");
@@ -162,7 +162,7 @@ public sealed class PinCheck(Bench bench, RelayCatalog catalog)
         {
             var cells = new List<string>
             {
-                $"P{r.Position}",
+                finding ? $"P{r.Position}" : $"{r.Position}",
                 Markup.Escape($"{r.Pins.Com} / {(type.HasNc ? r.Pins.Nc : "—")} / {r.Pins.No}"),
             };
             if (type.HasNc) cells.Add($"{State(r.NcOff)} / {State(r.NcOn)}");
@@ -184,10 +184,10 @@ public sealed class PinCheck(Bench bench, RelayCatalog catalog)
 
         string? problem = null;
         if (!coilOk) problem = "the coil check failed";
-        else if (wrong.Count > 0) problem = $"{Positions(wrong)} didn't switch as expected";
+        else if (wrong.Count > 0) problem = $"{Positions(wrong, finding)} didn't switch as expected";
         else if (finding && fitted.Count != type.Poles)
             problem = $"{fitted.Count} positions switch, but a {type.Id} has {type.Poles} poles";
-        else if (!finding && empty.Count > 0) problem = $"nothing connects at {Positions(empty)}";
+        else if (!finding && empty.Count > 0) problem = $"nothing connects at {Positions(empty, finding)}";
         if (problem is not null)
         {
             _op.Bad($"Not confirmed: {problem}. relays.json not changed.");
@@ -203,9 +203,9 @@ public sealed class PinCheck(Bench bench, RelayCatalog catalog)
         var changed = finding || swapped.Count > 0;
 
         if (finding)
-            _op.Good($"Fitted: {Positions(fitted)}. Empty: {(empty.Count > 0 ? Positions(empty) : "none")}.");
+            _op.Good($"Fitted: {Positions(fitted, finding)}. Empty: {(empty.Count > 0 ? Positions(empty, finding) : "none")}.");
         if (swapped.Count > 0)
-            _op.Warn($"NC and NO are the other way round from relays.json at {Positions(swapped)}.");
+            _op.Warn($"NC and NO are the other way round from relays.json at {Positions(swapped, finding)}.");
         if (!changed)
             _op.Good($"The pin map in relays.json matches this relay.");
 
@@ -268,5 +268,7 @@ public sealed class PinCheck(Bench bench, RelayCatalog catalog)
 
     private static string State(bool? closed) => closed switch { true => "CLOSED", false => "open", null => "—" };
 
-    private static string Positions(IEnumerable<PoleResult> rs) => string.Join(", ", rs.Select(r => $"P{r.Position}"));
+    /// <summary>Frame positions are the board's rows (P1-P6); a relay's own poles are "pole n", which needn't be row Pn.</summary>
+    private static string Positions(IEnumerable<PoleResult> rs, bool finding) =>
+        string.Join(", ", rs.Select(r => finding ? $"P{r.Position}" : $"pole {r.Position}"));
 }
