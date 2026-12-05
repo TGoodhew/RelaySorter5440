@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "RelaySorterJig")(type "KiCad")(uri "${KIPRJMOD}/RelaySorterJig.kicad_sym")(options "")(descr "RelaySorter5440 jig symbols"))
+)

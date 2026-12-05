@@ -5,9 +5,12 @@ Each pair is joined only at the socket pin's pad, so the 3458A measures the cont
 of the clips or wiring. It also carries the coil posts and a copper **ZERO** bar for the lead zero.
 
 One custom PCB, with one 6-pole socket (TE 27E630), tests all three relay types. The board is also the lid of a
-Hammond 1590D die-cast aluminium box (item 18): it screws on in place of the box's own lid. **The PCB design is
-TBD** (item 3), but §2 specifies it fully: fabrication, placement, netlist, footprints, routing, silkscreen and the
-fit to the box.
+Hammond 1590D die-cast aluminium box (item 18): it screws on in place of the box's own lid. **The PCB is designed**
+(item 3): the KiCad 10 files are in [hardware/RelaySorterJig](../hardware/RelaySorterJig/README.md). It was laid
+out from the specification in §2 (fabrication, placement, netlist, footprints, routing, silkscreen and the fit to
+the box). Its README lists where the layout has since moved away from §2, and for those points the KiCad files win.
+
+![The jig PCB, top view](../hardware/RelaySorterJig/images/board-top.png)
 
 | Relay | Poles | Board poles used | 5440B positions |
 |---|---|---|---|
@@ -86,6 +89,10 @@ Everything needed to lay out the jig board, by hand or with a tool. Dimensions a
 Coordinates are in inches, looking at the component side, with the origin at the bottom-left corner and the top
 edge facing the 3458A. The board replaces the lid of a Hammond 1590D box (item 18), so its outline and screw holes
 match the box's rim (§2.4, *Enclosure*). §2.9 lists the files a layout should produce.
+
+The layout made from this section is in [hardware/RelaySorterJig](../hardware/RelaySorterJig/README.md). After a
+layout review, the socket, test point rows and columns, SENSE posts, ZERO bar and routing moved from the positions
+below; that README gives the positions as built and the reasons.
 
 ### 2.1 Fabrication
 
@@ -314,8 +321,8 @@ The ZERO bar is copper on the board, not a separate wire:
 
 Prices are DigiKey's, read from its product pages on 2026-12-05, in USD before tax and shipping. "Unit price" is
 the price at the quantity listed (DigiKey's price breaks start at 10 for the test points), and §3.6 adds them up.
-"Status" is **OK** when a current DigiKey listing was found, or **TBD** for the custom PCB, which is still to be
-laid out. §5 lists what's still to do.
+"Status" is **OK** when a current DigiKey listing was found, or **TBD** for the custom PCB, which is laid out but
+not yet ordered. §5 lists what's still to do.
 
 ### 3.1 Sockets and hold-downs
 
@@ -331,7 +338,7 @@ one red and one black 3770 sense post. The quantities below include a few spare 
 
 | # | Qty | Part | Description | Where | Unit price | Line total | Status |
 |---|---|---|---|---|---|---|---|
-| 3 | 1 | Custom PCB | 6-pole jig board and faceplate of the 1590D box (item 18), 7.392 × 4.705 in, 2 layers, 2.0 mm, to the specification in §2. Tests all three relay types. One is fitted; most fabs make 3–5 minimum, so the rest are spares | PCB fab, design TBD | — | — | **TBD** |
+| 3 | 1 | Custom PCB | 6-pole jig board and faceplate of the 1590D box (item 18), 7.392 × 4.705 in, 2 layers, 2.0 mm, to the specification in §2. Tests all three relay types. One is fitted; most fabs make 3–5 minimum, so the rest are spares | PCB fab (PCBWay assumed); design in [hardware/RelaySorterJig](../hardware/RelaySorterJig/README.md) | — | — | **TBD** |
 | 4 | 15 | Keystone **5010** | PC test point, multipurpose, **red** (COM) | [DigiKey 36-5010-ND](https://www.digikey.com/en/products/detail/keystone-electronics/5010/255332) | $0.215 | $3.23 | OK |
 | 5 | 15 | Keystone **5014** | PC test point, multipurpose, **yellow** (NC) | [DigiKey 36-5014-ND](https://www.digikey.com/en/products/detail/keystone-electronics/5014/255336) | $0.263 | $3.95 | OK |
 | 6 | 20 | Keystone **5012** | PC test point, multipurpose, **white** (NO, ZERO) | [DigiKey 36-5012-ND](https://www.digikey.com/en/products/detail/keystone-electronics/5012/255334) | $0.263 | $5.26 | OK |
@@ -414,7 +421,7 @@ This is everything needed from scratch, apart from the custom PCB (item 3) and t
 
 ## 4. Assembly
 
-This assumes the custom PCB (item 3, design TBD).
+This assumes the custom PCB (item 3, [hardware/RelaySorterJig](../hardware/RelaySorterJig/README.md)).
 
 1. **Fit the socket** flat to the board. The tails float, so seat a relay in the socket while soldering, then
    remove it (TE's caution on PC sockets).
@@ -433,8 +440,8 @@ This assumes the custom PCB (item 3, design TBD).
 
 ## 5. Still to do
 
-1. **Custom PCB** (item 3): lay out the board to §2, then order it. Before the
-   layout is final, check on a real 27E630 which tail is which pin, and plug a real AZ420 into it: it should
+1. **Custom PCB** (item 3): the layout is done ([hardware/RelaySorterJig](../hardware/RelaySorterJig/README.md)). Run
+   DRC in KiCad, generate the fabrication files and order it. Before ordering, check on a real 27E630 which tail is which pin, and plug a real AZ420 into it: it should
    seat at the coil end, with its pins 8, 9 and 10 on socket positions 14, 15 and 16. If it doesn't fit, add a
    27E342 2-pole socket to the board for the AZ420. (The relay's mounting stud needs no check: the board has holes
    for it either way, §2.4.)
