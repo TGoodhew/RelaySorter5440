@@ -60,12 +60,17 @@ point columns, then along a lane beside its row: NC just below the row, COM on t
 
 ## DRC
 
+KiCad 10's DRC on rev A: **0 errors, 0 unconnected items**, and the three warnings below.
+
 - `RelaySorterJig.kicad_dru` lets the socket's sense tabs touch their own pin's annular ring. That's the net tie,
-  and the 0.22 mm ring can't also keep the 0.25 mm hole clearance. KiCad's DRC reads the rule. The MCP server's
-  file-based DRC doesn't, and reports those 18 tabs as hole-clearance errors.
+  and the 0.22 mm ring can't also keep the 0.25 mm hole clearance. KiCad's DRC reads the rule. The KiCad MCP
+  server's file-based DRC doesn't, and reports those 18 tabs as hole-clearance errors.
 - *NPTH inside courtyard* is off for this project: the relay stud holes are meant to be under the relay.
 - Expect two library-mismatch warnings (J1 and ZB1; *Update Footprints from Library* clears them) and one
   silkscreen-overlap warning where the AZ420 arrow crosses the socket outline.
+- Leave *Test for parity between PCB and schematic* off. The contact test points are named after their socket pin
+  (TP6S, TP6F …), and KiCad counts a reference that doesn't end in a number as unannotated, so the parity test
+  stops and offers to annotate. Don't: annotating would renumber the 36 test points and lose the pin numbers.
 
 ## Check with real parts before ordering
 
