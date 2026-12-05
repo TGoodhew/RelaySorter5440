@@ -1,5 +1,5 @@
-"""Generates the RelaySorter5440 hookup diagrams as SVG (rendered to PNG with rsvg-convert)."""
-import os, subprocess, sys
+"""Generates the RelaySorter5440 hookup diagrams as SVG (rendered to PNG with rsvg-convert, or headless Edge if that's missing)."""
+import os, re, shutil, subprocess, sys
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
@@ -216,51 +216,58 @@ def jig_diagram():
     b = [text(40, 42, "Test jig (4-wire posts) and lead zero", 26, "bold")]
     jx, jy = 40, 80
     b.append(f'<rect x="{jx}" y="{jy}" width="840" height="640" rx="14" fill="#f7f1e6" stroke="#8a6d3b" stroke-width="2.5"/>')
-    b.append(text(jx + 20, jy + 32, "6-pole board (R10 and AZ431). The 2-pole board (AZ420) is the same with two poles.", 16, "bold"))
-    sx, sy = jx + 300, jy + 80
-    b.append(f'<rect x="{sx}" y="{sy}" width="200" height="330" rx="10" fill="#dfe6ee" stroke="#40484f" stroke-width="2"/>')
-    b.append(text(sx + 100, sy + 22, "TE 27E630 socket", 14, "bold", INK, "middle"))
-    b.append(text(sx + 100, sy + 40, "(+ 20C251 hold-down spring)", 11, fill=MUTED, anchor="middle"))
-    for p in range(6):
-        y = sy + 70 + p * 42
-        # COM: S post nearer the socket, F post outside it; both wired to the same socket pin pad
-        tail = (sx + 30, y)
-        b.append(dot(*tail, "#555", 5))
-        sxp, fxp = sx - 70, sx - 112
-        b.append(path(f"M {tail[0]} {y} H {sxp + 9}", "#b08d57", 2.5))
-        b.append(path(f"M {tail[0] - 12} {y} V {y + 12} H {fxp} V {y + 9}", "#b08d57", 2.5))
-        b.append(post(sxp, y, "COM", "S"))
-        b.append(post(fxp, y, "COM", "F"))
-        b.append(text(fxp - 18, y + 5, f"P{p + 1} COM", 13, "bold", INK, "end"))
-        for k, lab in enumerate(("NC", "NO")):
-            yy = y - 8 + k * 16
-            tail = (sx + 170, yy)
-            b.append(dot(*tail, "#555", 4))
-            base = sx + 240 + k * 150
-            b.append(path(f"M {tail[0]} {yy} H {base - 9}", "#b08d57", 2.5))
-            b.append(path(f"M {base - 20} {yy} V {yy + (10 if k else -10)} H {base + 42} V {yy}", "#b08d57", 2))
-            b.append(post(base, yy, lab, "S" if p == 0 else ""))
-            b.append(post(base + 42, yy, lab, "F" if p == 0 else ""))
-            b.append(text(base + 58, yy + 5, f"P{p + 1} {lab}", 12, "bold"))
+    b.append(text(jx + 20, jy + 32, "6-pole board: one row of six posts per pole. P1-P3 left, P4-P6 right; the AZ420 uses the bottom rows.", 15, "bold"))
+    cx, sy, sh = jx + 420, jy + 90, 300          # socket centre line, top, height (coil end at the bottom)
+    b.append(f'<rect x="{cx - 55}" y="{sy}" width="110" height="{sh}" rx="10" fill="#dfe6ee" stroke="#40484f" stroke-width="2"/>')
+    b.append(text(cx, sy - 24, "TE 27E630 socket", 14, "bold", INK, "middle"))
+    b.append(text(cx, sy - 8, "(+ optional 20C251 spring)", 11, fill=MUTED, anchor="middle"))
+    # socket pins per pole: COM in the middle column, NC/NO in the outer column on the pole's side
+    pins = {1: (6, 5, 7), 2: (9, 8, 10), 3: (12, 11, 13), 4: (15, 14, 16), 5: (18, 17, 19), 6: (21, 20, 22)}
+    rowy = {1: sy + 240, 2: sy + 150, 3: sy + 60}
+    for pole in range(1, 7):
+        side = -1 if pole <= 3 else 1
+        y = rowy[pole if pole <= 3 else pole - 3]
+        com, nc, no = pins[pole]
+        # P1-P3 have COM on the upper row of their pair, P4-P6 on the lower row (TE R10 6-pole terminal layout)
+        pin_xy = {"COM": (cx, y - 9 if side < 0 else y + 9), "NC": (cx + side * 35, y + 9), "NO": (cx + side * 35, y - 9)}
+        nums = {"COM": com, "NC": nc, "NO": no}
+        for i, (kind, sf) in enumerate((("COM", "S"), ("COM", "F"), ("NC", "S"), ("NC", "F"), ("NO", "S"), ("NO", "F"))):
+            px = cx + side * (95 + 42 * i)
+            tx, ty = pin_xy[kind]
+            lane = y + 18 + 6 * i      # each trace in its own lane under the row, up to its post
+            b.append(path(f"M {tx} {ty} L {cx + side * 62} {lane} H {px} V {y + 9}", "#b08d57", 1.6))
+            b.append(post(px, y, kind, sf if pole in (3, 6) else ""))
+        for kind, (tx, ty) in pin_xy.items():
+            b.append(dot(tx, ty, "#555", 4))
+            b.append(text(tx - side * 12 if kind != "COM" else tx + side * 12, ty - 6, str(nums[kind]), 9, "bold", MUTED, "middle"))
+        b.append(text(cx + side * (95 + 42 * 5 + 24), y + 5, f"P{pole}", 15, "bold", INK, "end" if side < 0 else "start"))
+        if pole in (3, 6):
+            for i, kind in enumerate(("COM", "NC", "NO")):
+                b.append(text(cx + side * (95 + 42 * (2 * i) + 21), y - 30, kind, 12, "bold", INK, "middle"))
+        if pole == 4:
+            b.append(text(cx + 95 + 42 * 2.5, y + 66, "AZ420 pins 9 / 8 / 10 land on this row", 11, fill=MUTED, anchor="middle"))
     # coil posts
-    cy = sy + 380
-    b.append(path(f"M {sx + 70} {sy + 330} V {cy} H {sx + 20}", "#b08d57", 2.5))
-    b.append(path(f"M {sx + 130} {sy + 330} V {cy} H {sx + 180}", "#b08d57", 2.5))
-    b.append(post(sx + 20, cy, "C+"))
-    b.append(post(sx + 180, cy, "C-"))
-    b.append(text(sx + 20, cy + 30, "coil +", 13, "bold", "#b85f00", "middle"))
-    b.append(text(sx + 180, cy + 30, "coil −", 13, "bold", INK, "middle"))
-    # zero bar with four posts
-    zx, zy = jx + 40, jy + 500
+    cy = sy + sh + 50
+    b.append(dot(cx - 22, sy + sh - 20, "#555", 4))
+    b.append(dot(cx + 22, sy + sh - 20, "#555", 4))
+    b.append(path(f"M {cx - 22} {sy + sh - 20} L {cx - 60} {cy}", "#b08d57", 2.5))
+    b.append(path(f"M {cx + 22} {sy + sh - 20} L {cx + 60} {cy}", "#b08d57", 2.5))
+    b.append(text(cx, sy + sh - 30, "coil end", 11, fill=MUTED, anchor="middle"))
+    b.append(post(cx - 60, cy, "C+"))
+    b.append(post(cx + 60, cy, "C-"))
+    b.append(text(cx - 60, cy + 30, "coil + (pin 1)", 12, "bold", "#b85f00", "middle"))
+    b.append(text(cx + 60, cy + 30, "coil − (pin 4)", 12, "bold", INK, "middle"))
+    # zero bar with four posts, bottom right
+    zx, zy = jx + 590, cy
     b.append(f'<rect x="{zx - 10}" y="{zy - 8}" width="200" height="16" rx="3" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>')
     for i, (lab) in enumerate(("F", "S", "S", "F")):
         b.append(post(zx + 15 + i * 50, zy, "NO", lab))
-    b.append(text(zx - 10, zy + 36, "ZERO: 4 posts on a 14 AWG bare-copper bar", 13, "bold", "#8a4b16"))
+    b.append(text(zx - 10, zy + 30, "ZERO: 4 posts on a copper pour", 12, "bold", "#8a4b16"))
     jig_notes = ("Each socket pin gets two posts: S (sense) and F (force), joined only at the socket pin's pad,\n"
                  "so the 3458A sees the socket pin, not the force wire or the clips.\n"
                  "Post colours (Keystone 5000 series): COM red, NC yellow, NO white, coil + orange, coil − black.\n"
-                 "Use the relay datasheet pinout, then confirm every post with the app's Probe mode.")
-    b.append(text(jx + 20, jy + 580, jig_notes, 13, fill=MUTED))
+                 "Use the relay datasheet pinout, then confirm it with the app's Check pin map.")
+    b.append(text(jx + 20, jy + 575, jig_notes, 13, fill=MUTED))
 
     # zero hookup
     zx0 = 920
@@ -280,7 +287,7 @@ def jig_diagram():
               "Wait a minute or two after handling the clips, then run Lead zero:\n"
               "  • 2401 at 0 A: the 3458A reads the leads' own thermal\n"
               "    offset (NPLC 100). It is subtracted from every EMF.\n"
-              "  • ±1 mA reversal: the bar should read a few µΩ. Over\n"
+              "  • ±1 mA reversal: the bar should read ~0.15 mΩ. Over\n"
               "    1 mΩ means a clip is on the wrong post or loose.\n"
               "Redo it every couple of hours or if the room temperature\n"
               "moves; a Full test asks if it is over 2 hours old.")
@@ -295,9 +302,29 @@ def jig_diagram():
     return svg(w, h, "\n".join(b))
 
 
+EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+
+
+def render_png(svg_path, png):
+    """SVG to PNG at 1.5x: rsvg-convert if installed, else headless Edge (Windows), else PyMuPDF (no system fonts)."""
+    if shutil.which("rsvg-convert"):
+        subprocess.run(["rsvg-convert", "-z", "1.5", "-o", png, svg_path], check=True)
+        return
+    w, h = re.search(r'<svg[^>]*\swidth="(\d+)"[^>]*\sheight="(\d+)"', open(svg_path, encoding="utf-8").read()).groups()
+    if os.path.exists(EDGE):
+        url = "file:///" + os.path.abspath(svg_path).replace("\\", "/")
+        subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1.5",
+                        f"--window-size={w},{h}", f"--screenshot={os.path.abspath(png)}", url],
+                       check=True, capture_output=True)
+        return
+    import pymupdf
+    with pymupdf.open(svg_path) as doc:
+        doc[0].get_pixmap(matrix=pymupdf.Matrix(1.5, 1.5)).save(png)
+
+
 for name, fn in (("01-bench-overview", overview_diagram), ("02-contact-hookup", contact_diagram), ("03-jig-and-zero", jig_diagram)):
     p = os.path.join(OUT, name + ".svg")
     with open(p, "w", encoding="utf-8") as f:
         f.write(fn())
-    subprocess.run(["rsvg-convert", "-z", "1.5", "-o", os.path.join(OUT, name + ".png"), p], check=True)
+    render_png(p, os.path.join(OUT, name + ".png"))
     print("wrote", p)

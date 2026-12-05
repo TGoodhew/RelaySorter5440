@@ -2,134 +2,150 @@
 <rect width="1480" height="980" fill="#ffffff"/>
 <text x="40" y="42" font-size="26" font-weight="bold" fill="#222" text-anchor="start">Test jig (4-wire posts) and lead zero</text>
 <rect x="40" y="80" width="840" height="640" rx="14" fill="#f7f1e6" stroke="#8a6d3b" stroke-width="2.5"/>
-<text x="60" y="112" font-size="16" font-weight="bold" fill="#222" text-anchor="start">6-pole board (R10 and AZ431). The 2-pole board (AZ420) is the same with two poles.</text>
-<rect x="340" y="160" width="200" height="330" rx="10" fill="#dfe6ee" stroke="#40484f" stroke-width="2"/>
-<text x="440" y="182" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">TE 27E630 socket</text>
-<text x="440" y="200" font-size="11" font-weight="normal" fill="#666" text-anchor="middle">(+ 20C251 hold-down spring)</text>
-<circle cx="370" cy="230" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 370 230 H 279" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 358 230 V 242 H 228 V 239" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="270" cy="230" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="270" cy="230" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="270" y="217" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
-<circle cx="228" cy="230" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="228" cy="230" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="228" y="217" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
-<text x="210" y="235" font-size="13" font-weight="bold" fill="#222" text-anchor="end">P1 COM</text>
-<circle cx="510" cy="222" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 510 222 H 571" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 560 222 V 212 H 622 V 222" fill="none" stroke="#b08d57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="580" cy="222" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="580" cy="222" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="580" y="209" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
-<circle cx="622" cy="222" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="622" cy="222" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="622" y="209" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
-<text x="638" y="227" font-size="12" font-weight="bold" fill="#222" text-anchor="start">P1 NC</text>
-<circle cx="510" cy="238" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 510 238 H 721" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 710 238 V 248 H 772 V 238" fill="none" stroke="#b08d57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="730" cy="238" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="730" cy="238" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="730" y="225" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
-<circle cx="772" cy="238" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="772" cy="238" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="772" y="225" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
-<text x="788" y="243" font-size="12" font-weight="bold" fill="#222" text-anchor="start">P1 NO</text>
-<circle cx="370" cy="272" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 370 272 H 279" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 358 272 V 284 H 228 V 281" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="270" cy="272" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="270" cy="272" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="270" y="259" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
-<circle cx="228" cy="272" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="228" cy="272" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="228" y="259" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
-<text x="210" y="277" font-size="13" font-weight="bold" fill="#222" text-anchor="end">P2 COM</text>
-<circle cx="510" cy="264" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 510 264 H 571" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 560 264 V 254 H 622 V 264" fill="none" stroke="#b08d57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="580" cy="264" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="580" cy="264" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<circle cx="622" cy="264" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="622" cy="264" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<text x="638" y="269" font-size="12" font-weight="bold" fill="#222" text-anchor="start">P2 NC</text>
-<circle cx="510" cy="280" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 510 280 H 721" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 710 280 V 290 H 772 V 280" fill="none" stroke="#b08d57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="730" cy="280" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="730" cy="280" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<circle cx="772" cy="280" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="772" cy="280" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<text x="788" y="285" font-size="12" font-weight="bold" fill="#222" text-anchor="start">P2 NO</text>
-<circle cx="370" cy="314" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 370 314 H 279" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 358 314 V 326 H 228 V 323" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="270" cy="314" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="270" cy="314" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="270" y="301" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
-<circle cx="228" cy="314" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="228" cy="314" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="228" y="301" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
-<text x="210" y="319" font-size="13" font-weight="bold" fill="#222" text-anchor="end">P3 COM</text>
-<circle cx="510" cy="306" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 510 306 H 571" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 560 306 V 296 H 622 V 306" fill="none" stroke="#b08d57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="580" cy="306" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="580" cy="306" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<circle cx="622" cy="306" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="622" cy="306" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<text x="638" y="311" font-size="12" font-weight="bold" fill="#222" text-anchor="start">P3 NC</text>
-<circle cx="510" cy="322" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 510 322 H 721" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 710 322 V 332 H 772 V 322" fill="none" stroke="#b08d57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="730" cy="322" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="730" cy="322" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<circle cx="772" cy="322" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="772" cy="322" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<text x="788" y="327" font-size="12" font-weight="bold" fill="#222" text-anchor="start">P3 NO</text>
-<circle cx="370" cy="356" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 370 356 H 279" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 358 356 V 368 H 228 V 365" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="270" cy="356" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="270" cy="356" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="270" y="343" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
-<circle cx="228" cy="356" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="228" cy="356" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="228" y="343" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
-<text x="210" y="361" font-size="13" font-weight="bold" fill="#222" text-anchor="end">P4 COM</text>
-<circle cx="510" cy="348" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 510 348 H 571" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 560 348 V 338 H 622 V 348" fill="none" stroke="#b08d57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="580" cy="348" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="580" cy="348" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<circle cx="622" cy="348" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="622" cy="348" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<text x="638" y="353" font-size="12" font-weight="bold" fill="#222" text-anchor="start">P4 NC</text>
-<circle cx="510" cy="364" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 510 364 H 721" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 710 364 V 374 H 772 V 364" fill="none" stroke="#b08d57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="730" cy="364" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="730" cy="364" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<circle cx="772" cy="364" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="772" cy="364" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<text x="788" y="369" font-size="12" font-weight="bold" fill="#222" text-anchor="start">P4 NO</text>
-<circle cx="370" cy="398" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 370 398 H 279" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 358 398 V 410 H 228 V 407" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="270" cy="398" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="270" cy="398" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="270" y="385" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
-<circle cx="228" cy="398" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="228" cy="398" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="228" y="385" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
-<text x="210" y="403" font-size="13" font-weight="bold" fill="#222" text-anchor="end">P5 COM</text>
-<circle cx="510" cy="390" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 510 390 H 571" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 560 390 V 380 H 622 V 390" fill="none" stroke="#b08d57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="580" cy="390" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="580" cy="390" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<circle cx="622" cy="390" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="622" cy="390" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<text x="638" y="395" font-size="12" font-weight="bold" fill="#222" text-anchor="start">P5 NC</text>
-<circle cx="510" cy="406" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 510 406 H 721" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 710 406 V 416 H 772 V 406" fill="none" stroke="#b08d57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="730" cy="406" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="730" cy="406" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<circle cx="772" cy="406" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="772" cy="406" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<text x="788" y="411" font-size="12" font-weight="bold" fill="#222" text-anchor="start">P5 NO</text>
-<circle cx="370" cy="440" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 370 440 H 279" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 358 440 V 452 H 228 V 449" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="270" cy="440" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="270" cy="440" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="270" y="427" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
-<circle cx="228" cy="440" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="228" cy="440" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="228" y="427" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
-<text x="210" y="445" font-size="13" font-weight="bold" fill="#222" text-anchor="end">P6 COM</text>
-<circle cx="510" cy="432" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 510 432 H 571" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 560 432 V 422 H 622 V 432" fill="none" stroke="#b08d57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="580" cy="432" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="580" cy="432" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<circle cx="622" cy="432" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="622" cy="432" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<text x="638" y="437" font-size="12" font-weight="bold" fill="#222" text-anchor="start">P6 NC</text>
-<circle cx="510" cy="448" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
-<path d="M 510 448 H 721" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 710 448 V 458 H 772 V 448" fill="none" stroke="#b08d57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="730" cy="448" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="730" cy="448" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<circle cx="772" cy="448" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="772" cy="448" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<text x="788" y="453" font-size="12" font-weight="bold" fill="#222" text-anchor="start">P6 NO</text>
-<path d="M 410 490 V 540 H 360" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 470 490 V 540 H 520" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="360" cy="540" r="9" fill="#f28c28" stroke="#b85f00" stroke-width="2"/><circle cx="360" cy="540" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<circle cx="520" cy="540" r="9" fill="#1d1d1d" stroke="#000000" stroke-width="2"/><circle cx="520" cy="540" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
-<text x="360" y="570" font-size="13" font-weight="bold" fill="#b85f00" text-anchor="middle">coil +</text>
-<text x="520" y="570" font-size="13" font-weight="bold" fill="#222" text-anchor="middle">coil −</text>
-<rect x="70" y="572" width="200" height="16" rx="3" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
-<circle cx="95" cy="580" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="95" cy="580" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="95" y="567" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
-<circle cx="145" cy="580" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="145" cy="580" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="145" y="567" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
-<circle cx="195" cy="580" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="195" cy="580" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="195" y="567" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
-<circle cx="245" cy="580" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="245" cy="580" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="245" y="567" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
-<text x="70" y="616" font-size="13" font-weight="bold" fill="#8a4b16" text-anchor="start">ZERO: 4 posts on a 14 AWG bare-copper bar</text>
-<text x="60" y="660" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Each socket pin gets two posts: S (sense) and F (force), joined only at the socket pin's pad,</text>
-<text x="60" y="678" font-size="13" font-weight="normal" fill="#666" text-anchor="start">so the 3458A sees the socket pin, not the force wire or the clips.</text>
-<text x="60" y="696" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Post colours (Keystone 5000 series): COM red, NC yellow, NO white, coil + orange, coil − black.</text>
-<text x="60" y="714" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Use the relay datasheet pinout, then confirm every post with the app's Probe mode.</text>
+<text x="60" y="112" font-size="15" font-weight="bold" fill="#222" text-anchor="start">6-pole board: one row of six posts per pole. P1-P3 left, P4-P6 right; the AZ420 uses the bottom rows.</text>
+<rect x="405" y="170" width="110" height="300" rx="10" fill="#dfe6ee" stroke="#40484f" stroke-width="2"/>
+<text x="460" y="146" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">TE 27E630 socket</text>
+<text x="460" y="162" font-size="11" font-weight="normal" fill="#666" text-anchor="middle">(+ optional 20C251 spring)</text>
+<path d="M 460 401 L 398 428 H 365 V 419" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="365" cy="410" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="365" cy="410" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 460 401 L 398 434 H 323 V 419" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="323" cy="410" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="323" cy="410" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 425 419 L 398 440 H 281 V 419" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="281" cy="410" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="281" cy="410" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 425 419 L 398 446 H 239 V 419" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="239" cy="410" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="239" cy="410" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 425 401 L 398 452 H 197 V 419" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="197" cy="410" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="197" cy="410" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 425 401 L 398 458 H 155 V 419" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="155" cy="410" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="155" cy="410" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<circle cx="460" cy="401" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="448" y="395" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">6</text>
+<circle cx="425" cy="419" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="437" y="413" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">5</text>
+<circle cx="425" cy="401" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="437" y="395" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">7</text>
+<text x="131" y="415" font-size="15" font-weight="bold" fill="#222" text-anchor="end">P1</text>
+<path d="M 460 311 L 398 338 H 365 V 329" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="365" cy="320" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="365" cy="320" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 460 311 L 398 344 H 323 V 329" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="323" cy="320" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="323" cy="320" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 425 329 L 398 350 H 281 V 329" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="281" cy="320" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="281" cy="320" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 425 329 L 398 356 H 239 V 329" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="239" cy="320" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="239" cy="320" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 425 311 L 398 362 H 197 V 329" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="197" cy="320" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="197" cy="320" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 425 311 L 398 368 H 155 V 329" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="155" cy="320" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="155" cy="320" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<circle cx="460" cy="311" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="448" y="305" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">9</text>
+<circle cx="425" cy="329" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="437" y="323" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">8</text>
+<circle cx="425" cy="311" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="437" y="305" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">10</text>
+<text x="131" y="325" font-size="15" font-weight="bold" fill="#222" text-anchor="end">P2</text>
+<path d="M 460 221 L 398 248 H 365 V 239" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="365" cy="230" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="365" cy="230" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="365" y="217" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
+<path d="M 460 221 L 398 254 H 323 V 239" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="323" cy="230" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="323" cy="230" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="323" y="217" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
+<path d="M 425 239 L 398 260 H 281 V 239" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="281" cy="230" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="281" cy="230" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="281" y="217" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
+<path d="M 425 239 L 398 266 H 239 V 239" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="239" cy="230" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="239" cy="230" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="239" y="217" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
+<path d="M 425 221 L 398 272 H 197 V 239" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="197" cy="230" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="197" cy="230" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="197" y="217" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
+<path d="M 425 221 L 398 278 H 155 V 239" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="155" cy="230" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="155" cy="230" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="155" y="217" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
+<circle cx="460" cy="221" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="448" y="215" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">12</text>
+<circle cx="425" cy="239" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="437" y="233" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">11</text>
+<circle cx="425" cy="221" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="437" y="215" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">13</text>
+<text x="131" y="235" font-size="15" font-weight="bold" fill="#222" text-anchor="end">P3</text>
+<text x="344" y="200" font-size="12" font-weight="bold" fill="#222" text-anchor="middle">COM</text>
+<text x="260" y="200" font-size="12" font-weight="bold" fill="#222" text-anchor="middle">NC</text>
+<text x="176" y="200" font-size="12" font-weight="bold" fill="#222" text-anchor="middle">NO</text>
+<path d="M 460 419 L 522 428 H 555 V 419" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="555" cy="410" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="555" cy="410" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 460 419 L 522 434 H 597 V 419" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="597" cy="410" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="597" cy="410" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 495 419 L 522 440 H 639 V 419" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="639" cy="410" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="639" cy="410" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 495 419 L 522 446 H 681 V 419" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="681" cy="410" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="681" cy="410" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 495 401 L 522 452 H 723 V 419" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="723" cy="410" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="723" cy="410" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 495 401 L 522 458 H 765 V 419" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="765" cy="410" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="765" cy="410" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<circle cx="460" cy="419" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="472" y="413" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">15</text>
+<circle cx="495" cy="419" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="483" y="413" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">14</text>
+<circle cx="495" cy="401" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="483" y="395" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">16</text>
+<text x="789" y="415" font-size="15" font-weight="bold" fill="#222" text-anchor="start">P4</text>
+<text x="660.0" y="476" font-size="11" font-weight="normal" fill="#666" text-anchor="middle">AZ420 pins 9 / 8 / 10 land on this row</text>
+<path d="M 460 329 L 522 338 H 555 V 329" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="555" cy="320" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="555" cy="320" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 460 329 L 522 344 H 597 V 329" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="597" cy="320" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="597" cy="320" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 495 329 L 522 350 H 639 V 329" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="639" cy="320" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="639" cy="320" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 495 329 L 522 356 H 681 V 329" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="681" cy="320" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="681" cy="320" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 495 311 L 522 362 H 723 V 329" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="723" cy="320" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="723" cy="320" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<path d="M 495 311 L 522 368 H 765 V 329" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="765" cy="320" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="765" cy="320" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<circle cx="460" cy="329" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="472" y="323" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">18</text>
+<circle cx="495" cy="329" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="483" y="323" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">17</text>
+<circle cx="495" cy="311" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="483" y="305" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">19</text>
+<text x="789" y="325" font-size="15" font-weight="bold" fill="#222" text-anchor="start">P5</text>
+<path d="M 460 239 L 522 248 H 555 V 239" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="555" cy="230" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="555" cy="230" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="555" y="217" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
+<path d="M 460 239 L 522 254 H 597 V 239" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="597" cy="230" r="9" fill="#d62828" stroke="#a31515" stroke-width="2"/><circle cx="597" cy="230" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="597" y="217" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
+<path d="M 495 239 L 522 260 H 639 V 239" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="639" cy="230" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="639" cy="230" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="639" y="217" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
+<path d="M 495 239 L 522 266 H 681 V 239" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="681" cy="230" r="9" fill="#f2c230" stroke="#b08a00" stroke-width="2"/><circle cx="681" cy="230" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="681" y="217" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
+<path d="M 495 221 L 522 272 H 723 V 239" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="723" cy="230" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="723" cy="230" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="723" y="217" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
+<path d="M 495 221 L 522 278 H 765 V 239" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="765" cy="230" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="765" cy="230" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="765" y="217" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
+<circle cx="460" cy="239" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="472" y="233" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">21</text>
+<circle cx="495" cy="239" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="483" y="233" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">20</text>
+<circle cx="495" cy="221" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<text x="483" y="215" font-size="9" font-weight="bold" fill="#666" text-anchor="middle">22</text>
+<text x="789" y="235" font-size="15" font-weight="bold" fill="#222" text-anchor="start">P6</text>
+<text x="576" y="200" font-size="12" font-weight="bold" fill="#222" text-anchor="middle">COM</text>
+<text x="660" y="200" font-size="12" font-weight="bold" fill="#222" text-anchor="middle">NC</text>
+<text x="744" y="200" font-size="12" font-weight="bold" fill="#222" text-anchor="middle">NO</text>
+<circle cx="438" cy="450" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="482" cy="450" r="4" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<path d="M 438 450 L 400 520" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 482 450 L 520 520" fill="none" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="460" y="440" font-size="11" font-weight="normal" fill="#666" text-anchor="middle">coil end</text>
+<circle cx="400" cy="520" r="9" fill="#f28c28" stroke="#b85f00" stroke-width="2"/><circle cx="400" cy="520" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<circle cx="520" cy="520" r="9" fill="#1d1d1d" stroke="#000000" stroke-width="2"/><circle cx="520" cy="520" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>
+<text x="400" y="550" font-size="12" font-weight="bold" fill="#b85f00" text-anchor="middle">coil + (pin 1)</text>
+<text x="520" y="550" font-size="12" font-weight="bold" fill="#222" text-anchor="middle">coil − (pin 4)</text>
+<rect x="620" y="512" width="200" height="16" rx="3" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<circle cx="645" cy="520" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="645" cy="520" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="645" y="507" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
+<circle cx="695" cy="520" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="695" cy="520" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="695" y="507" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
+<circle cx="745" cy="520" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="745" cy="520" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="745" y="507" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">S</text>
+<circle cx="795" cy="520" r="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/><circle cx="795" cy="520" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/><text x="795" y="507" font-size="10" font-weight="bold" fill="#666" text-anchor="middle">F</text>
+<text x="620" y="550" font-size="12" font-weight="bold" fill="#8a4b16" text-anchor="start">ZERO: 4 posts on a copper pour</text>
+<text x="60" y="655" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Each socket pin gets two posts: S (sense) and F (force), joined only at the socket pin's pad,</text>
+<text x="60" y="673" font-size="13" font-weight="normal" fill="#666" text-anchor="start">so the 3458A sees the socket pin, not the force wire or the clips.</text>
+<text x="60" y="691" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Post colours (Keystone 5000 series): COM red, NC yellow, NO white, coil + orange, coil − black.</text>
+<text x="60" y="709" font-size="13" font-weight="normal" fill="#666" text-anchor="start">Use the relay datasheet pinout, then confirm it with the app's Check pin map.</text>
 <text x="920" y="110" font-size="20" font-weight="bold" fill="#222" text-anchor="start">Lead zero (menu: Lead zero)</text>
 <rect x="960" y="310" width="440" height="20" rx="4" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
 <path d="M 1010 180 V 306" fill="none" stroke="#d62828" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -153,7 +169,7 @@
 <text x="920" y="440" font-size="15" font-weight="normal" fill="#222" text-anchor="start">Wait a minute or two after handling the clips, then run Lead zero:</text>
 <text x="920" y="460" font-size="15" font-weight="normal" fill="#222" text-anchor="start">  • 2401 at 0 A: the 3458A reads the leads' own thermal</text>
 <text x="920" y="480" font-size="15" font-weight="normal" fill="#222" text-anchor="start">    offset (NPLC 100). It is subtracted from every EMF.</text>
-<text x="920" y="500" font-size="15" font-weight="normal" fill="#222" text-anchor="start">  • ±1 mA reversal: the bar should read a few µΩ. Over</text>
+<text x="920" y="500" font-size="15" font-weight="normal" fill="#222" text-anchor="start">  • ±1 mA reversal: the bar should read ~0.15 mΩ. Over</text>
 <text x="920" y="520" font-size="15" font-weight="normal" fill="#222" text-anchor="start">    1 mΩ means a clip is on the wrong post or loose.</text>
 <text x="920" y="540" font-size="15" font-weight="normal" fill="#222" text-anchor="start">Redo it every couple of hours or if the room temperature</text>
 <text x="920" y="560" font-size="15" font-weight="normal" fill="#222" text-anchor="start">moves; a Full test asks if it is over 2 hours old.</text>

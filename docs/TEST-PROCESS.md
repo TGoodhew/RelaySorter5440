@@ -50,8 +50,8 @@ before anything else touches the relay.**
 | Keithley 2401 | GPIB 24 (setting) | Current source, front terminals, remote sense off |
 | Rigol DP832 | TCPIP0::192.168.1.137::INSTR, CH1 (setting) | Coil supply, 0.25 A limit, OVP 6 V |
 | NI GPIB-ENET/1000 | GPIB0 | |
-| Test jig | | 6-pole board (R10, AZ431) and 2-pole board (AZ420), with ZERO bar. See [JIG-BOM.md](JIG-BOM.md) |
-| Leads | | Red and black (2401 force), yellow and blue (3458A sense), two green (coil) |
+| Test jig | | One 6-pole board for all three types (the AZ420 sits at the coil end; its second pole is on socket pins 14–16), with ZERO bar. See [JIG-BOM.md](JIG-BOM.md) |
+| Leads | | Red and black (2401 force), yellow and blue (sense, from the jig's 3770 posts), two green (coil), and two Pomona 5295 low-thermal patch cords (3458A to the 3770 posts) |
 | PC | | `RelaySorter5440` built from this repo (`dotnet run --project src/RelaySorter5440`) |
 
 Warm up the 3458A and 2401 for at least an hour, and run 3458A ACAL if its temperature has moved more than 1 °C
@@ -66,7 +66,10 @@ since its last ACAL. Keep the jig out of drafts.
 ![Bench overview](hookups/01-bench-overview.png)
 
 - The 2401 force leads go to the 2401 **front** HI/LO terminals: red to HI, black to LO.
-- The 3458A sense leads go to the 3458A **front** HI/LO input: yellow to HI, blue to LO. Set the front/rear switch to front.
+- The 3458A **front** HI/LO input goes to the jig's two sense posts (Pomona 3770) with the Pomona 5295
+  low-thermal patch cords: banana in the 3458A, spade lug under the post's nut. Red cord from HI to the red post,
+  black from LO to the black post. Set the front/rear switch to front.
+- The yellow sense lead plugs into the red sense post, and the blue sense lead into the black one.
 - The green coil leads go to DP832 CH1: one marked + to the + terminal, the other to −.
 - Twist the force pair together and the sense pair together. Don't connect any LO to chassis or earth at the jig.
 
@@ -92,19 +95,39 @@ says exactly which pair moves and where, and whether the coil is on.
 
 ## 5. Before testing any relays
 
-1. **Build and check the jig** ([JIG-BOM.md](JIG-BOM.md) §4). Confirm every post with Probe mode (step 5 below).
+1. **Build and check the jig** ([JIG-BOM.md](JIG-BOM.md) §4). Confirm every post with *Check pin map* (step 5 below).
 2. **Start the app** and check the start-up screen: addresses, DP832 resource, coil channel, test current (1 mA),
    compliance (20 mV), and the unit labels (`5440B` and `Donor`). The app checks each instrument's identity and
    warns if one doesn't match.
 3. **Lead zero.** Clip the four leads to the ZERO posts: red (F), yellow (S), blue (S), black (F). Wait two minutes,
-   then run *Lead zero*. Expect an offset under 2 µV and a bar reading of a few µΩ. Over 1 mΩ means a clip is on the
+   then run *Lead zero*. Expect an offset under 2 µV and a bar reading of about 0.15 mΩ. Over 1 mΩ means a clip is on the
    wrong post or loose.
 4. **Qualify the jig socket** (once, and again if results look odd). Take any relay you don't mind exercising, such
    as a donor relay that has already had its Full test. Run *Quick* on it, remove and reseat it, and run *Quick* again.
    The cycle medians should agree within about 1 mΩ. If they don't, the socket contact is adding variation: clean
    or replace the socket before carrying on.
-5. **Probe mode** shows OPEN/CLOSED live, and SPACE toggles the coil. Use it on a sacrificial relay to confirm
-   which posts are NC and NO for each pole. If you add the pin numbers to `relays.json`, they appear in every prompt.
+5. **Check pin map**, once for each relay type (R10-6C, AZ431-4C, AZ420-2C). Use a spare relay, or a donor relay
+   that has already had its Full test: the check energises the coil, which would spoil a relay's as-found readings.
+   1. Choose *Check pin map* and the type. The app shows the pin map from `relays.json` and the coil pins.
+   2. Plug the relay in and connect the green coil leads. Only the 2401's red and black leads are used, so leave the
+      yellow and blue leads off. The app energises the coil and checks the current: no current means the coil
+      isn't on the listed pins, and current at the supply limit means a short or a reversed diode.
+   3. For each pole, put the red lead on the COM post and the black lead on the NC post, then on the NO post, as the
+      prompts say. The app reads each pair with the coil off and on. Expect COM–NC closed with the coil off and open
+      with it on, and COM–NO the opposite.
+   4. Read the result table. **OK** on every pole: say yes to record the check in `relays.json`. **NC and NO
+      swapped**: the app offers the corrected map. **Nothing connected** or **doesn't switch as expected**: check
+      the relay is seated and the leads are on the posts asked for, then repeat. If it still fails, find the pins
+      with Probe mode and correct `relays.json` by hand.
+   5. For the **AZ431-4C**, `relays.json` lists the six positions of its 6-pole frame. The check finds the four
+      that are fitted, reports the two empty ones, and offers to save the four as its pin map.
+
+   The app keeps the old file as `relays.json.bak`. When it's run from the repo, it also offers to update
+   `src/RelaySorter5440/relays.json`, so a rebuild keeps the change. Until a type has been checked, the app offers
+   the check before the first test of that type in each session.
+
+   **Probe mode** shows OPEN/CLOSED live between whichever two posts the red and black leads are on, and SPACE
+   toggles the coil. Use it to find pins by hand when the check fails.
 
 ---
 
@@ -114,8 +137,8 @@ Use Full for every relay the first time it is tested. A 6 Form C relay takes abo
 
 | Step | You do | The app does |
 |---|---|---|
-| 1 | *Test a relay — Full*, choose the unit and designator | Picks the relay type from the designator (R10-6C, AZ431-4C, AZ420-2C, Reed-1A) |
-| 2 | Plug the relay into the right socket (6-pole or 2-pole board), fit the hold-down spring, connect the green coil leads | Coil supply stays off |
+| 1 | *Test a relay — Full*, choose the unit and designator | Picks the relay type from the designator (R10-6C, AZ431-4C, AZ420-2C) |
+| 2 | Plug the relay into the socket (an AZ420 goes in the coil end, marked on the board), fit the hold-down spring if the jig has one (R10 and AZ431 only), connect the green coil leads | Coil supply stays off |
 | 3 | **As-found NC**: for each pole, RED pair on COM, BLACK pair on NC | Measures every NC contact before the coil has ever been energised |
 | 4 | **As-found NO**: BLACK pair to NO, working back through the poles | Energises the coil once (first closure), reads coil V and I, then measures every NO contact |
 | 5 | Wait | Counts down until the coil has been on for 3 minutes. Press Enter to cut it short |
@@ -149,15 +172,13 @@ ranking, though both stay in the results.
 
 ## 8. Order of work
 
-1. Lead zero, jig qualification, pin check.
-2. Full test every relay from the 5440B, board by board: A6 (9 relays), A7 (5), A9 (2), then A4 (9 socketed, plus
-   the reed relay).
+1. Lead zero, jig qualification, *Check pin map* for each relay type (§5.5).
+2. Full test every relay from the 5440B, board by board: A6 (9 relays), A7 (5), A9 (2), then A4 (9).
 3. Full test every relay from the donor in the same order.
 4. Redo the lead zero every couple of hours, and whenever the app asks.
 5. *Ranking and best set*.
 
-The A4 reed relay (K11, Fluke 424408) has no socket listed in the A4 parts list, so it may be soldered in. Test it
-only if it comes out. It can be measured with the same leads clipped directly to its pins.
+The A4 reed relay (K11, Fluke 424408) isn't tested: only the plug-in armature relays are.
 
 ## 9. Ranking and best set
 
@@ -195,8 +216,10 @@ Nothing is overwritten. Rows are written as they're measured, so quitting or a c
 | Lead zero bar reads > 1 mΩ | A force and sense lead are swapped, or a clip is loose |
 | "Coil current is under 2 mA" | Open coil or a coil lead off its post |
 | "2401 set its compliance to …" | The 2401 didn't accept 20 mV. Check its firmware and the voltage range, or raise `ComplianceV` slightly |
+| Check pin map: every pole "nothing connected" | The red or black lead isn't on the posts asked for, the relay isn't seated, or the jig's post wiring doesn't match the socket pins |
+| Check pin map: every pole "NC and NO swapped" | The jig's NC and NO posts are wired the wrong way round, or the datasheet's NC/NO reading is wrong for this part. Check one pole with Probe before saving the corrected map |
 | An instrument "doesn't look like" what's expected | Wrong address. The bus extender makes every address answer, so the app checks IDs |
-| Resistance jumps when the relay is touched | Socket contact. Reseat the relay, check the hold-down spring, and rerun the jig qualification (§5.4) |
+| Resistance jumps when the relay is touched | Socket contact. Reseat the relay, fit or check the hold-down spring (R10, AZ431), and rerun the jig qualification (§5.4) |
 
 ## 12. After sorting
 

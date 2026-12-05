@@ -28,7 +28,16 @@ public sealed class RelayType
     /// <summary>"C" (changeover: NC and NO per pole) or "A" (make only: NO).</summary>
     public string Form { get; set; } = "C";
     public double CoilVolts { get; set; } = 4.5;
+    /// <summary>The two coil pins, e.g. ["1", "4"] (optional).</summary>
+    public List<string>? CoilPins { get; set; }
     public List<PolePins>? Pins { get; set; }
+    /// <summary>
+    /// Every pole position the relay's frame can hold, when the type has fewer poles fitted than its frame (the
+    /// AZ431: a 6-pole frame with 4 poles). Used by Check pin map to find the fitted ones when <see cref="Pins"/> is null.
+    /// </summary>
+    public List<PolePins>? FramePins { get; set; }
+    /// <summary>When and on which relay Check pin map confirmed <see cref="Pins"/>; null until it has.</summary>
+    public string? PinsChecked { get; set; }
     public List<Position> Positions { get; set; } = [];
 
     public bool HasNc => !Form.Equals("A", StringComparison.OrdinalIgnoreCase);
@@ -67,6 +76,10 @@ public sealed class RelayCatalog
 {
     public List<RelayType> Types { get; set; } = [];
 
+    /// <summary>The file this catalogue was loaded from.</summary>
+    [JsonIgnore]
+    public string FilePath { get; private set; } = "";
+
     public static readonly JsonSerializerOptions Json = new()
     {
         PropertyNameCaseInsensitive = true,
@@ -88,7 +101,12 @@ public sealed class RelayCatalog
             if (t.Poles < 1) throw new InvalidDataException($"{path}: type {t.Id} has no poles");
             if (t.Pins is { } pins && pins.Count != t.Poles)
                 throw new InvalidDataException($"{path}: type {t.Id} has {pins.Count} pin entries for {t.Poles} poles");
+            if (t.FramePins is { } frame && frame.Count < t.Poles)
+                throw new InvalidDataException($"{path}: type {t.Id} has {frame.Count} frame positions for {t.Poles} poles");
+            if (t.CoilPins is { } coil && coil.Count != 2)
+                throw new InvalidDataException($"{path}: type {t.Id} coilPins should list 2 pins, not {coil.Count}");
         }
+        cat.FilePath = Path.GetFullPath(path);
         return cat;
     }
 

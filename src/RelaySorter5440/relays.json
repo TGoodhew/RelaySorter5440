@@ -3,8 +3,17 @@
     "Relay types and the 5440B positions that use them, from the 5440B service manual parts lists",
     "(Table 5-5 A4 Output, 5-8 A7 Preamp, 5-10 A6 Sample String, 5-13 A9 Ref/DAC Analog).",
     "critical = low-level sense/divider/reference path inside an oven: the best (lowest thermal EMF) relays go here.",
-    "pins: optional. Fill in the socket pin numbers per pole from the relay datasheet (or map them with Probe mode)",
-    "and the hookup prompts will show them, e.g. { \"com\": \"5\", \"nc\": \"3\", \"no\": \"7\" }. Leave null to prompt by pole only.",
+    "pins: optional. Socket pin numbers per pole, used in the hookup prompts. Leave null to prompt by pole only.",
+    "R10-6C and AZ420-2C are from the datasheets' terminal drawings (TE R10 datasheet 02-2017 p.4; American Zettler AZ420",
+    "datasheet 1/28/14 p.7; both viewed toward the terminals). coilPins: pins 1 and 4; pins 2 and 3 are unused. The R10",
+    "and AZ420-series 6-pole numbering is identical.",
+    "Pin numbers are the jig's 6-pole socket (27E630) positions, which is what the board's silkscreen shows. A 2-pole",
+    "relay sits in the two rows nearest the coil, where the 6-pole has pins 5-7 and 14-16, so the AZ420's own pins",
+    "8, 9 and 10 land on socket positions 14, 15 and 16. Its pole 2 is therefore listed as 15/14/16.",
+    "framePins: every pole position of the relay's frame, for a type with fewer poles fitted. Zettler's AZ431 is a 6-pole",
+    "frame and Fluke's AZ431-E-5551-2 has 4 poles, so its pins stay null until Check pin map finds the fitted positions.",
+    "pinsChecked: written by Check pin map once it has confirmed the pins on a real relay (date and relay). Until then the",
+    "app offers the check before the first test of that type.",
     "This file is copied next to the exe; edit the copy in src/RelaySorter5440 and rebuild, or edit the output copy."
   ],
   "types": [
@@ -14,7 +23,15 @@
       "poles": 6,
       "form": "C",
       "coilVolts": 4.5,
-      "pins": null,
+      "coilPins": ["1", "4"],
+      "pins": [
+        { "com": "6", "nc": "5", "no": "7" },
+        { "com": "9", "nc": "8", "no": "10" },
+        { "com": "12", "nc": "11", "no": "13" },
+        { "com": "15", "nc": "14", "no": "16" },
+        { "com": "18", "nc": "17", "no": "19" },
+        { "com": "21", "nc": "20", "no": "22" }
+      ],
       "positions": [
         { "ref": "A4K2", "critical": false },
         { "ref": "A4K5", "critical": false },
@@ -40,7 +57,16 @@
       "poles": 4,
       "form": "C",
       "coilVolts": 4.5,
+      "coilPins": ["1", "4"],
       "pins": null,
+      "framePins": [
+        { "com": "6", "nc": "5", "no": "7" },
+        { "com": "9", "nc": "8", "no": "10" },
+        { "com": "12", "nc": "11", "no": "13" },
+        { "com": "15", "nc": "14", "no": "16" },
+        { "com": "18", "nc": "17", "no": "19" },
+        { "com": "21", "nc": "20", "no": "22" }
+      ],
       "positions": [
         { "ref": "A4K1", "critical": false },
         { "ref": "A4K8", "critical": false },
@@ -55,23 +81,16 @@
       "poles": 2,
       "form": "C",
       "coilVolts": 4.5,
-      "pins": null,
+      "coilPins": ["1", "4"],
+      "pins": [
+        { "com": "6", "nc": "5", "no": "7" },
+        { "com": "15", "nc": "14", "no": "16" }
+      ],
       "positions": [
         { "ref": "A4K3", "critical": false },
         { "ref": "A4K7", "critical": false },
         { "ref": "A4K9", "critical": false },
         { "ref": "A4K10", "critical": false }
-      ]
-    },
-    {
-      "id": "Reed-1A",
-      "description": "Reed PA111085-5, 1 Form A, 4.5 V coil (Fluke 424408)",
-      "poles": 1,
-      "form": "A",
-      "coilVolts": 4.5,
-      "pins": null,
-      "positions": [
-        { "ref": "A4K11", "critical": false }
       ]
     }
   ]
