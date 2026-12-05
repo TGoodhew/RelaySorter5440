@@ -5,9 +5,9 @@ OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 
 FONT = "DejaVu Sans, Segoe UI, Arial, sans-serif"
-RED, RED_S = "#d62828", "#e76f51"
-BLK, BLK_S = "#1d1d1d", "#5c5c5c"
-ORG, BLU = "#f28c28", "#1f6fd1"
+RED, RED_S = "#d62828", "#d4a017"   # 2401 HI force = red lead, 3458A HI sense = yellow lead
+BLK, BLK_S = "#1d1d1d", "#1f6fd1"   # 2401 LO force = black lead, 3458A LO sense = blue lead
+ORG, BLU = "#2e8b57", "#0b5d2a"     # coil leads (green): + and -
 GPIB, LAN = "#7a7a7a", "#2a9d8f"
 INK, MUTED = "#222", "#666"
 
@@ -91,7 +91,7 @@ def contact_panel(x0, closed, title):
     s.append(path(f"M {piv[0]} {piv[1]} L {rx + rw - 34} {tip_y}", INK, 3.5))
     # coil + mechanical link
     cx, cy = rx + 55, 530
-    s.append(f'<rect x="{cx}" y="{cy}" width="120" height="40" rx="6" fill="#fff4e6" stroke="{ORG}" stroke-width="2"/>')
+    s.append(f'<rect x="{cx}" y="{cy}" width="120" height="40" rx="6" fill="#e8f5ee" stroke="{ORG}" stroke-width="2"/>')
     s.append(text(cx + 60, cy + 26, "coil", 14, "bold", ORG, "middle"))
     midx = (piv[0] + rx + rw - 34) / 2
     midy = (piv[1] + tip_y) / 2
@@ -100,7 +100,7 @@ def contact_panel(x0, closed, title):
     # DP832
     volts = "4.5 V (coil ON)" if closed == "NO" else "0 V (coil off)"
     s.append(box(rx - 30, 640, 300, 80, f"DP832 CH1: {volts}", "steps 0 V ↔ 4.5 V · 0.25 A limit · OVP 6 V",
-                 fill="#fff4e6" if closed == "NO" else "#f4f6f8"))
+                 fill="#e8f5ee" if closed == "NO" else "#f4f6f8"))
     s.append(path(f"M {cx + 25} {cy + 40} V 640", ORG, 4))
     s.append(path(f"M {cx + 95} {cy + 40} V 640", BLU, 4))
     s.append(text(cx + 18, 612, "+", 18, "bold", ORG, "end"))
@@ -132,14 +132,14 @@ def contact_diagram():
     b.append(contact_panel(745, "NO", "2  NO contact: coil ON"))
     # legend
     ly = 790
-    items = [(RED, 5, "2401 HI — force"), (RED_S, 2.5, "3458A HI — sense"), (BLK, 5, "2401 LO — force"),
-             (BLK_S, 2.5, "3458A LO — sense"), (ORG, 4, "DP832 + to coil"), (BLU, 4, "DP832 − to coil")]
+    items = [(RED, 5, "2401 HI force (red)"), (RED_S, 2.5, "3458A HI sense (yellow)"), (BLK, 5, "2401 LO force (black)"),
+             (BLK_S, 2.5, "3458A LO sense (blue)"), (ORG, 4, "DP832 + to coil (green)"), (BLU, 4, "DP832 − to coil (green)")]
     for i, (c, wdt, lab) in enumerate(items):
         x = 40 + i * 240
         b.append(path(f"M {x} {ly} H {x + 46}", c, wdt))
         b.append(text(x + 56, ly + 5, lab, 14))
-    notes = ("RED pair (2401 HI + 3458A HI) stays on the pole's COM pin. Only the BLACK pair moves between NC and NO.\n"
-             "Each sense clip (S) goes between its force clip (F) and the relay body, so the 3458A sees only the contact, not the clip resistance.\n"
+    notes = ("RED pair (red force + yellow sense) stays on the pole's COM pin. Only the BLACK pair (black force + blue sense) moves between NC and NO.\n"
+             "On the jig every socket pin has its own F post and S post, joined only at the socket pin, so the 3458A sees the contact and not the clips or wires.\n"
              "Resistance  R = (V₊ − V₋) / (I₊ − I₋): the thermal EMF cancels.\n"
              "Thermal EMF = (V₊ + V₋) / 2 − lead zero: the resistive drop cancels.\n"
              "Open contact: the 2401 hits its 20 mV compliance and the app records OPEN. The contact never sees more than 20 mV or 1 mA (dry circuit).")
@@ -168,7 +168,7 @@ def overview_diagram():
     jx, jy = 1110, 230
     b.append(f'<rect x="{jx}" y="{jy}" width="320" height="380" rx="12" fill="#f7f1e6" stroke="#8a6d3b" stroke-width="2.5"/>')
     b.append(text(jx + 16, jy + 30, "Relay test jig", 18, "bold"))
-    b.append(text(jx + 16, jy + 52, "socket + labelled pin posts\n+ copper ZERO bar", 13, fill=MUTED))
+    b.append(text(jx + 16, jy + 52, "socket + F/S posts per pin\n+ copper ZERO bar", 13, fill=MUTED))
     b.append(f'<rect x="{jx + 90}" y="{jy + 110}" width="140" height="170" rx="8" fill="#eef3f8" stroke="#40484f" stroke-width="2"/>')
     b.append(text(jx + 160, jy + 200, "relay\nunder test", 15, "bold", INK, "middle"))
     b.append(f'<rect x="{jx + 205}" y="{jy + 315}" width="95" height="18" rx="3" fill="#c87533" stroke="#8a4b16"/>')
@@ -178,16 +178,16 @@ def overview_diagram():
     b.append(path(f"M 980 320 H 1025 V {jy + 245} H {jx + 90}", BLK, 5))
     b.append(path(f"M 980 100 H 1060 V {jy + 165} H {jx + 90}", RED_S, 2.5))
     b.append(path(f"M 980 140 H 1075 V {jy + 230} H {jx + 90}", BLK_S, 2.5))
-    b.append(text(990, 268, "force HI", 12, "bold", RED))
-    b.append(text(1048, 430, "force LO", 12, "bold", BLK))
-    b.append(text(990, 92, "sense HI", 12, "bold", RED_S))
-    b.append(text(990, 158, "sense LO", 12, "bold", BLK_S))
+    b.append(text(990, 268, "force HI (red)", 12, "bold", RED))
+    b.append(text(1048, 430, "force LO (black)", 12, "bold", BLK))
+    b.append(text(1085, 96, "sense HI (yellow)", 12, "bold", "#9a7400"))
+    b.append(text(1085, 136, "sense LO (blue)", 12, "bold", BLK_S))
     b.append(path(f"M 590 595 H {jx + 140} V {jy + 280}", ORG, 4))
     b.append(path(f"M 590 625 H {jx + 180} V {jy + 280}", BLU, 4))
-    b.append(text(640, 585, "coil +", 13, "bold", ORG))
-    b.append(text(640, 645, "coil −", 13, "bold", BLU))
-    notes = ("• Two separate twisted pairs to the jig: 2401 force (HI/LO) and 3458A sense (HI/LO). Copper leads and clips; keep brass\n"
-             "  and nickel-plated adapters out of the sense path. Let the clips settle a minute or two after handling them.\n"
+    b.append(text(640, 585, "coil + (green)", 13, "bold", ORG))
+    b.append(text(640, 645, "coil − (green)", 13, "bold", BLU))
+    notes = ("• Four Pomona minigrabber leads: 2401 force red/black, 3458A sense yellow/blue (gold BeCu clips). Twist the force pair\n"
+             "  and the sense pair. Let the clips settle a minute or two after handling them. Coil leads: two green minigrabbers.\n"
              "• 2401 is used 2-wire (remote sense off) on its FRONT terminals; the 3458A does the 4-wire sensing at the pins.\n"
              "• The DP832 output stays on during a relay's test and the coil is switched by stepping the setpoint 0 V ↔ 4.5 V.\n"
              "• All three instruments float; don't tie any LO to chassis or earth at the jig.\n"
@@ -197,83 +197,101 @@ def overview_diagram():
 
 
 # ---------------------------------------------------------------------------------------------- 3. jig and zero
+POST = {"COM": ("#d62828", "#a31515"), "NC": ("#f2c230", "#b08a00"), "NO": ("#f4f4f4", "#888888"),
+        "C+": ("#f28c28", "#b85f00"), "C-": ("#1d1d1d", "#000000")}
+
+
+def post(x, y, kind, letter=""):
+    """A Keystone 5000-series test point seen from above, coloured by function."""
+    fill, stroke = POST[kind]
+    s = f'<circle cx="{x}" cy="{y}" r="9" fill="{fill}" stroke="{stroke}" stroke-width="2"/>'
+    s += f'<circle cx="{x}" cy="{y}" r="3" fill="#bfc5cc" stroke="#7d848c" stroke-width="1"/>'
+    if letter:
+        s += text(x, y - 13, letter, 10, "bold", MUTED, "middle")
+    return s
+
+
 def jig_diagram():
-    w, h = 1480, 930
-    b = [text(40, 42, "Test jig and lead zero", 26, "bold")]
-    # jig drawing
+    w, h = 1480, 980
+    b = [text(40, 42, "Test jig (4-wire posts) and lead zero", 26, "bold")]
     jx, jy = 40, 80
-    b.append(f'<rect x="{jx}" y="{jy}" width="820" height="600" rx="14" fill="#f7f1e6" stroke="#8a6d3b" stroke-width="2.5"/>')
-    b.append(text(jx + 20, jy + 32, "Suggested jig (one per relay family, or one with several sockets)", 17, "bold"))
-    # socket
+    b.append(f'<rect x="{jx}" y="{jy}" width="840" height="640" rx="14" fill="#f7f1e6" stroke="#8a6d3b" stroke-width="2.5"/>')
+    b.append(text(jx + 20, jy + 32, "6-pole board (R10 and AZ431). The 2-pole board (AZ420) is the same with two poles.", 16, "bold"))
     sx, sy = jx + 300, jy + 80
-    b.append(f'<rect x="{sx}" y="{sy}" width="220" height="330" rx="10" fill="#dfe6ee" stroke="#40484f" stroke-width="2"/>')
-    b.append(text(sx + 110, sy + 22, "relay socket", 14, "bold", INK, "middle"))
-    b.append(text(sx + 110, sy + 40, "(spare 5440 socket or the gold receptacles)", 11, fill=MUTED, anchor="middle"))
-    poles = 6
-    for p in range(poles):
+    b.append(f'<rect x="{sx}" y="{sy}" width="200" height="330" rx="10" fill="#dfe6ee" stroke="#40484f" stroke-width="2"/>')
+    b.append(text(sx + 100, sy + 22, "TE 27E630 socket", 14, "bold", INK, "middle"))
+    b.append(text(sx + 100, sy + 40, "(+ 20C251 hold-down spring)", 11, fill=MUTED, anchor="middle"))
+    for p in range(6):
         y = sy + 70 + p * 42
-        for k, (lab, dx) in enumerate((("COM", -1), ("NC", 1), ("NO", 1))):
-            if lab == "COM":
-                px = sx - 150
-                b.append(path(f"M {sx + 40} {y} H {px + 20}", "#b08d57", 3))
-                b.append(dot(sx + 40, y, "#555", 5))
-                b.append(f'<circle cx="{px}" cy="{y}" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>')
-                b.append(text(px - 20, y + 5, f"P{p + 1} COM", 13, "bold", INK, "end"))
-            else:
-                off = 0 if lab == "NC" else 1
-                px = sx + 290 + off * 110
-                yy = y - 8 + off * 16
-                b.append(path(f"M {sx + 180} {yy} H {px - 14}", "#b08d57", 3))
-                b.append(dot(sx + 180, yy, "#555", 5))
-                b.append(f'<circle cx="{px}" cy="{yy}" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>')
-                b.append(text(px + 18, yy + 5, f"P{p + 1} {lab}", 13, "bold"))
+        # COM: S post nearer the socket, F post outside it; both wired to the same socket pin pad
+        tail = (sx + 30, y)
+        b.append(dot(*tail, "#555", 5))
+        sxp, fxp = sx - 70, sx - 112
+        b.append(path(f"M {tail[0]} {y} H {sxp + 9}", "#b08d57", 2.5))
+        b.append(path(f"M {tail[0] - 12} {y} V {y + 12} H {fxp} V {y + 9}", "#b08d57", 2.5))
+        b.append(post(sxp, y, "COM", "S"))
+        b.append(post(fxp, y, "COM", "F"))
+        b.append(text(fxp - 18, y + 5, f"P{p + 1} COM", 13, "bold", INK, "end"))
+        for k, lab in enumerate(("NC", "NO")):
+            yy = y - 8 + k * 16
+            tail = (sx + 170, yy)
+            b.append(dot(*tail, "#555", 4))
+            base = sx + 240 + k * 150
+            b.append(path(f"M {tail[0]} {yy} H {base - 9}", "#b08d57", 2.5))
+            b.append(path(f"M {base - 20} {yy} V {yy + (10 if k else -10)} H {base + 42} V {yy}", "#b08d57", 2))
+            b.append(post(base, yy, lab, "S" if p == 0 else ""))
+            b.append(post(base + 42, yy, lab, "F" if p == 0 else ""))
+            b.append(text(base + 58, yy + 5, f"P{p + 1} {lab}", 12, "bold"))
     # coil posts
-    cy = sy + 360
-    b.append(path(f"M {sx + 80} {sy + 330} V {cy + 30} H {sx + 30}", ORG, 3))
-    b.append(path(f"M {sx + 140} {sy + 330} V {cy + 30} H {sx + 190}", BLU, 3))
-    b.append(f'<circle cx="{sx + 30}" cy="{cy + 30}" r="12" fill="{ORG}"/>')
-    b.append(f'<circle cx="{sx + 190}" cy="{cy + 30}" r="12" fill="{BLU}"/>')
-    b.append(text(sx + 12, cy + 64, "coil +", 13, "bold", ORG))
-    b.append(text(sx + 172, cy + 64, "coil −", 13, "bold", BLU))
-    # zero bar
-    zx, zy = jx + 40, jy + 470
-    b.append(f'<rect x="{zx}" y="{zy}" width="200" height="22" rx="3" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>')
-    b.append(text(zx, zy + 50, "copper ZERO bar", 14, "bold", "#8a4b16"))
-    jig_notes = ("Pin posts: copper (or gold) so the BLACK and RED pairs clip on cleanly.\n"
-                 "Wire each socket pin to a post labelled by pole, from the relay's datasheet\n"
-                 "pinout; the app's Probe mode will confirm which post is NC and NO.\n"
-                 "Short, same-metal wires; mount the board on standoffs, away from airflow.")
-    b.append(text(jx + 300, jy + 520, jig_notes, 12, fill=MUTED))
+    cy = sy + 380
+    b.append(path(f"M {sx + 70} {sy + 330} V {cy} H {sx + 20}", "#b08d57", 2.5))
+    b.append(path(f"M {sx + 130} {sy + 330} V {cy} H {sx + 180}", "#b08d57", 2.5))
+    b.append(post(sx + 20, cy, "C+"))
+    b.append(post(sx + 180, cy, "C-"))
+    b.append(text(sx + 20, cy + 30, "coil +", 13, "bold", "#b85f00", "middle"))
+    b.append(text(sx + 180, cy + 30, "coil −", 13, "bold", INK, "middle"))
+    # zero bar with four posts
+    zx, zy = jx + 40, jy + 500
+    b.append(f'<rect x="{zx - 10}" y="{zy - 8}" width="200" height="16" rx="3" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>')
+    for i, (lab) in enumerate(("F", "S", "S", "F")):
+        b.append(post(zx + 15 + i * 50, zy, "NO", lab))
+    b.append(text(zx - 10, zy + 36, "ZERO: 4 posts on a 14 AWG bare-copper bar", 13, "bold", "#8a4b16"))
+    jig_notes = ("Each socket pin gets two posts: S (sense) and F (force), joined only at the socket pin's pad,\n"
+                 "so the 3458A sees the socket pin, not the force wire or the clips.\n"
+                 "Post colours (Keystone 5000 series): COM red, NC yellow, NO white, coil + orange, coil − black.\n"
+                 "Use the relay datasheet pinout, then confirm every post with the app's Probe mode.")
+    b.append(text(jx + 20, jy + 580, jig_notes, 13, fill=MUTED))
 
     # zero hookup
-    zx0 = 900
+    zx0 = 920
     b.append(text(zx0, 110, "Lead zero (menu: Lead zero)", 20, "bold"))
-    bx, by = zx0 + 40, 300
-    b.append(f'<rect x="{bx}" y="{by}" width="440" height="30" rx="4" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>')
-    b.append(text(bx + 220, by + 62, "copper ZERO bar", 14, "bold", "#8a4b16", "middle"))
-    xs = [bx + 40, bx + 150, bx + 290, bx + 400]
-    cols = [(RED, "F", "2401 HI"), (RED_S, "S", "3458A HI"), (BLK_S, "S", "3458A LO"), (BLK, "F", "2401 LO")]
+    bx, by = zx0 + 40, 320
+    b.append(f'<rect x="{bx}" y="{by - 10}" width="440" height="20" rx="4" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>')
+    xs = [bx + 50, bx + 160, bx + 280, bx + 390]
+    cols = [(RED, "F", "2401 HI (red)"), (RED_S, "S", "3458A HI (yellow)"), (BLK_S, "S", "3458A LO (blue)"), (BLK, "F", "2401 LO (black)")]
     for x, (c, l, name) in zip(xs, cols):
         wdt = 5 if l == "F" else 2.5
-        b.append(path(f"M {x} {by - 130} V {by + 2}", c, wdt))
-        b.append(clip(x, by + 15, c, ""))
-        b.append(text(x, by - 140, name, 13, "bold", c, "middle"))
-    znotes = ("All four clips on the bar, sense clips between the force clips.\n"
-              "Wait a minute or two after handling them, then run Lead zero:\n"
-              "  • 2401 at 0 A: the 3458A reads the leads' own thermal offset\n"
-              "    (NPLC 100). This is subtracted from every EMF reading.\n"
-              "  • ±1 mA reversal: the bar should read a few µΩ. Over 1 mΩ\n"
-              "    means a sense and force clip are swapped or loose.\n"
-              "Redo it every couple of hours, or if the room temperature moves;\n"
-              "the app asks before a Full test if it is over 2 hours old.")
+        b.append(path(f"M {x} {by - 140} V {by - 14}", c, wdt))
+        b.append(post(x, by, "NO", l))
+        b.append(clip(x, by - 12, c, ""))
+        b.append(text(x, by - 150 - ({"F": 0, "S": 18}[l] + (18 if c == BLK_S else 0)), name, 13, "bold", "#9a7400" if c == RED_S else c, "middle"))
+    b.append(text(bx + 220, by + 44, "ZERO bar posts", 14, "bold", "#8a4b16", "middle"))
+    znotes = ("RED pair on the left two posts, BLACK pair on the right two.\n"
+              "Wait a minute or two after handling the clips, then run Lead zero:\n"
+              "  • 2401 at 0 A: the 3458A reads the leads' own thermal\n"
+              "    offset (NPLC 100). It is subtracted from every EMF.\n"
+              "  • ±1 mA reversal: the bar should read a few µΩ. Over\n"
+              "    1 mΩ means a clip is on the wrong post or loose.\n"
+              "Redo it every couple of hours or if the room temperature\n"
+              "moves; a Full test asks if it is over 2 hours old.")
     b.append(text(zx0, 420, znotes, 15))
-    b.append(text(40, 735, "Order of the phases (Full plan) — and why", 20, "bold"))
+    b.append(text(40, 770, "Order of the phases (Full plan) — and why", 20, "bold"))
     phases = ("1  As-found NC, all poles: before the coil has ever been energised, so a contact film is measured before anything breaks it.\n"
               "2  First closure, as-found NO, all poles: the coil stays on from here.\n"
               "3  Hot thermal EMF, NO contacts: after 3 minutes of coil heating (the condition inside the 5440B).\n"
               "4  Exercise: 200 on/off cycles with no current in the contacts.   5  Pull-in / drop-out on one NO contact.\n"
               "6  Repeatability: 20 fresh closures per contact (NC and NO). The worst closure, not the average, decides pass/fail.")
-    b.append(text(40, 770, phases, 15))
+    b.append(text(40, 805, phases, 15))
     return svg(w, h, "\n".join(b))
 
 

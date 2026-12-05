@@ -12,8 +12,8 @@ public static class BenchTools
     {
         var op = bench.Op;
         op.Heading("Lead zero (thermal offset of leads + meter)");
-        op.Hookup("Clip [bold]all four[/] leads (RED pair and BLACK pair) to the [bold]copper ZERO bar[/] on the jig, " +
-                  "sense clips between the two force clips.\nLeave it ~2 minutes after handling the clips so the junctions settle.");
+        op.Hookup("Clip [bold]all four[/] leads to the [bold]ZERO bar[/] posts, left to right: red (F), yellow (S), blue (S), black (F).\n" +
+                  "Leave it ~2 minutes after handling the clips so the junctions settle.");
         bench.Observer.LeadsOnZeroBar();
         bench.Smu.SetCurrent(0);
         bench.Smu.Output(true);
@@ -41,7 +41,7 @@ public static class BenchTools
     {
         var op = bench.Op;
         op.Heading("Probe: live contact check");
-        op.Info("Put the RED pair on one pin and the BLACK pair on another. SPACE toggles the coil, Q quits.");
+        op.Info("Put the red lead on one post and the black lead on another (the 2401 alone is used here). SPACE toggles the coil, Q quits.");
         if (type is not null) bench.CoilVolts = type.CoilVolts;
         bench.Smu.SetCurrent(0);
         bench.Smu.Output(true);

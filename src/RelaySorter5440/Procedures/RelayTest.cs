@@ -17,8 +17,9 @@ public enum Plan
 
 /// <summary>
 /// Tests one relay in the jig. Lead convention (see docs/hookups):
-///   RED pair   = 2401 HI (force) + 3458A HI (sense), always on the pole's COM pin.
-///   BLACK pair = 2401 LO (force) + 3458A LO (sense), on the NC or NO pin being measured.
+///   RED pair   = red lead (2401 HI, force) + yellow lead (3458A HI, sense), always on the pole's COM posts.
+///   BLACK pair = black lead (2401 LO, force) + blue lead (3458A LO, sense), on the NC or NO posts being measured.
+/// Each jig pin has an F post (force lead) and an S post (sense lead).
 /// The phases are ordered so the as-found readings come before the coil has ever been energised and so
 /// that most moves only shift the BLACK pair.
 /// </summary>
@@ -53,7 +54,7 @@ public sealed class RelayTest(Bench bench, ResultFiles files)
 
             _op.Hookup(
                 $"[bold]Coil supply OFF.[/] Plug [bold]{Markup.Escape(relay.Label)}[/] ({Markup.Escape(type.Description)}) into the jig socket.\n" +
-                $"DP832 CH{bench.Supply.Channel} [red]+[/] to coil +, [grey]−[/] to coil −. Handle it by the case and don't press the armature: " +
+                $"Green coil leads from DP832 CH{bench.Supply.Channel}: [green]+[/] to the orange coil post, [green]−[/] to the black coil post. Handle the relay by the case and don't press the armature: " +
                 (plan == Plan.Full ? "the first readings are as-found." : "this run starts by exercising it."));
             bench.Observer.RelayInserted(relay.Label, type);
 
@@ -311,14 +312,14 @@ public sealed class RelayTest(Bench bench, ResultFiles files)
         string text;
         if (_pole == pole)
         {
-            text = $"Move the [bold]BLACK pair[/] (2401 LO + 3458A LO) to [bold]pole {pole} {side}[/]{Markup.Escape(t.FarPinText(pole, side))}.\n" +
+            text = $"Move the [bold]BLACK pair[/] to [bold]pole {pole} {side}[/]{Markup.Escape(t.FarPinText(pole, side))}: black lead on the F post, blue lead on the S post.\n" +
                    $"[grey]RED pair stays on pole {pole} COM. Coil is {(bench.CoilOn ? "ON" : "off")}.[/]";
         }
         else
         {
-            text = $"[bold red]RED pair[/] (2401 HI + 3458A HI) on [bold]pole {pole} COM[/]{Markup.Escape(t.ComPinText(pole))}.\n" +
-                   $"[bold]BLACK pair[/] (2401 LO + 3458A LO) on [bold]pole {pole} {side}[/]{Markup.Escape(t.FarPinText(pole, side))}.\n" +
-                   $"[grey]Sense clip on the relay side of each force clip. Coil is {(bench.CoilOn ? "ON" : "off")}.[/]";
+            text = $"[bold red]RED pair[/] on [bold]pole {pole} COM[/]{Markup.Escape(t.ComPinText(pole))}: red lead on the F post, yellow lead on the S post.\n" +
+                   $"[bold]BLACK pair[/] on [bold]pole {pole} {side}[/]{Markup.Escape(t.FarPinText(pole, side))}: black lead on the F post, blue lead on the S post.\n" +
+                   $"[grey]Coil is {(bench.CoilOn ? "ON" : "off")}.[/]";
         }
         _op.Hookup(text);
         bench.Observer.LeadsOn(pole, side);
