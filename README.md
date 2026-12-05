@@ -30,6 +30,10 @@ to use as it is.
   (the same list as JIG-BOM.md §6; `python tools/check_digikey_bom.py` checks they match).
 - **[docs/JIG-BOM.md](docs/JIG-BOM.md)**: the test jig's design, the custom PCB specification, assembly and
   bill of materials (DigiKey), with a list of what's still to do.
+- **[hardware/RelaySorterJig](hardware/RelaySorterJig/README.md)**: the jig's custom PCB in KiCad 10 (schematic, board,
+  project libraries), with the layout as built and its changes from the JIG-BOM.md §2 specification.
+
+![The jig PCB, top view](hardware/RelaySorterJig/images/board-top.png)
 
 ## Hookup
 

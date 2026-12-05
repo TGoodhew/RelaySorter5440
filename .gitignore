@@ -8,3 +8,16 @@ TestResults/
 .vscode/
 metadata.json
 settings.auto.json
+
+# KiCad
+*.lck
+*-backups/
+fp-info-cache
+_autosave-*
+*.kicad_prl
+
+# KiCad DRC output and renders made by tools
+*_drc_violations.json
+drc-report.json
+*_2d_view.png
+.history/

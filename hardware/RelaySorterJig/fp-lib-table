@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "RelaySorterJig")(type "KiCad")(uri "${KIPRJMOD}/RelaySorterJig.pretty")(options "")(descr "RelaySorter5440 jig footprints"))
+)
