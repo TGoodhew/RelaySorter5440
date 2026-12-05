@@ -22,8 +22,9 @@ ones on the first relay.
 
 **The AZ420 in the 6-pole socket.** The drawings say a 2-pole relay plugs into the coil end of the 27E630:
 
-- TE's socket drawing (§2.4) has one footprint for every pole count: the coil tails, the relay's mounting stud and the
-  first contact row are 0.550 in apart whatever the size, and the extra poles are added at the far end. The bodies
+- TE's socket drawing (§2.4) has one footprint for every pole count: the coil tails and the first contact row are
+  0.550 in apart whatever the size, with the relay's mounting stud and nib between them, and the extra poles are
+  added at the far end. The bodies
   bear this out: the 6-pole socket is 0.412 in longer than the 2-pole (1.390 against 0.978 in), and its contact
   block is 0.413 in longer (0.725 against 0.312 in). Everything from the coil end to the first contact row is the
   same.
@@ -84,7 +85,7 @@ See [TEST-PROCESS.md](TEST-PROCESS.md) for how the jig is used, and `hookups/03-
 Everything needed to lay out the jig board, by hand or with a tool. Dimensions are in inches (mm in brackets).
 Coordinates are in inches, looking at the component side, with the origin at the bottom-left corner and the top
 edge facing the 3458A. The board replaces the lid of a Hammond 1590D box (item 18), so its outline and screw holes
-are the lid's (§2.4, *Enclosure*).
+match the box's rim (§2.4, *Enclosure*). §2.9 lists the files a layout should produce.
 
 ### 2.1 Fabrication
 
@@ -98,7 +99,8 @@ are the lid's (§2.4, *Enclosure*).
 | Solder mask | Both sides, any colour |
 | Silkscreen | White, component side (§2.7) |
 | Minimum trace / space | 0.008 / 0.008 in (0.2 / 0.2 mm); use 0.012 / 0.012 in where there's room |
-| Holes | Listed in §2.4; all plated except the 3770 cut-outs and the six box screw holes |
+| Holes | Listed in §2.4; all plated except the 3770 cut-outs, the six box screw holes and the two relay stud holes |
+| Vias | 0.012 in (0.3 mm) drill, 0.024 in (0.6 mm) pad, tented (covered by solder mask) |
 | Quantity | 1 is fitted; order the fab's minimum (usually 3–5) |
 
 There is no ground net and no copper pour, apart from the ZERO bar (§2.6). Remove all other unused copper.
@@ -122,9 +124,13 @@ pole, the operator moves both lead pairs along to the next row.
 | Sense post, red 3770-2 (SENSE HI) | J2 | 1.000, 3.700 |
 | Sense post, black 3770-0 (SENSE LO) | J3 | 1.750, 3.700 |
 | Box screw holes | H1–H6 | 0.192, 0.187 / 3.696, 0.187 / 7.200, 0.187 / 0.192, 4.518 / 3.696, 4.518 / 7.200, 4.518 |
+| Relay stud holes (under the socket) | H7, H8 | 3.519, 1.471 / 3.873, 1.471 |
 
-- Keep test points and other parts out of the socket area, X 3.196–4.196, Y 0.950–2.600. That covers the socket
-  body (1.390 × 0.750 in, about Y 1.05–2.44) and room for the optional hold-down spring.
+- The socket body is 1.390 × 0.750 in, centred on the COM column, with its coil end 0.150 in below the coil tail
+  row: X 3.321–4.071, Y 1.050–2.440 (TE's drawing: the coil tails are centred in the 0.235 in coil block, behind a
+  0.032 in lip).
+- Keep test points and other parts out of the socket area, X 3.196–4.196, Y 0.950–2.600: the body plus room for the
+  optional hold-down spring.
 - Test points are at least 0.300 in apart centre to centre, so two minigrabbers fit side by side. The layout above
   keeps to that; keep to it if anything moves.
 - Everything keeps out of the box's rim and screw bosses (§2.4, *Enclosure*). The nearest parts to a screw hole are
@@ -178,9 +184,13 @@ That's 42 test points: 12 red, 12 yellow, 16 white, 1 orange and 1 black. Coil p
   This is the R10 and AZ420 terminal drawings (bottom views, §3.5) mirrored for the component side. TE's socket
   drawing doesn't number its tails, so confirm the numbering against a real 27E630 before ordering boards (§5).
   *Check pin map* checks the finished board.
-- If a relay's mounting stud turns out to reach the board through the socket (check with real parts), it sits on
-  the COM column between the coil row and row 1. Keep that spot, about X 3.696, Y 1.480, clear of vias so a
-  clearance hole can be added.
+- **Relay stud holes H7 and H8:** non-plated, 0.125 in (3.2 mm), 0.271 in above the coil row and 0.177 in either
+  side of the COM column (§2.2). On its terminal face an R10 has a 0.091 in locating nib on one side and, on
+  stud-mount versions (TE "Type E1"), a 3-48 threaded stud on the other, 0.406 in from the coil end; the coil
+  terminals are 0.135 in from that end (TE R10 datasheet p. 4). The socket has an opening under each: a 0.120 in hole
+  for the nib and a square clearance hole "for relay mounting stud & ground spring" (TE socket drawing). The stud's
+  length isn't published, so both holes are drilled whether or not it reaches the board: the relay seats either
+  way. No copper within 0.050 in of either hole, on both layers.
 
 **Test points, Keystone 5010–5014** (Keystone catalogue p. 62, "Multipurpose"):
 
@@ -191,8 +201,9 @@ That's 42 test points: 12 red, 12 yellow, 16 white, 1 orange and 1 black. Coil p
 
 **Sense posts J2 and J3, Pomona 3770** (Pomona "Model 3750, 3760 & 3770 Standard Binding Post", rev. 101):
 
-- A non-plated D-shaped cut-out: 0.375 in (9.53 mm) diameter with one flat 0.350 in (8.89 mm) across, the flat
-  parallel to the top edge. The flat stops the post turning when its nut is tightened on a spade lug.
+- A non-plated D-shaped cut-out: a 0.375 in (9.53 mm) circle with one flat, 0.350 in (8.89 mm) from the flat to
+  the far side of the circle. The flat is parallel to the top edge, on the side nearer it, 0.1625 in (4.13 mm) from
+  the post's centre. The flat stops the post turning when its nut is tightened on a spade lug.
 - No copper within 0.100 in of the cut-out. The post connects to nothing on the board.
 - Panel thickness 0.070–0.250 in (1.78–6.35 mm), hence the 2.0 mm board. Held by a ¼ in #8-32 hex nut and
   lockwasher underneath. The thumb nut is 0.44 in (11.2 mm) across; the 0.750 in spacing leaves room for a hand to
@@ -233,6 +244,9 @@ That's 42 test points: 12 red, 12 yellow, 16 white, 1 orange and 1 black. Coil p
 - **Kelvin connections.** From every contact pin's pad, run one trace to its S test point and a separate trace to
   its F test point. The two traces share nothing but that pad: no shared track, via or copper anywhere else, so the
   force current never flows in the sense trace.
+- In a layout tool, give each S and F trace its own net (COM1-S, COM1-F and so on, as in §2.3) and join each pair
+  only at its socket pad, with a net tie or the tool's equivalent. Otherwise the tool treats S and F as one net and
+  may merge them. The same applies to the ZERO bar: ZS1, ZS2, ZF1 and ZF2 join only through the pour.
 - No length matching is needed: everything between the socket pad and the test point is copper, so trace length
   adds no thermal EMF. The junctions that matter are at the socket tail and test point solder joints, and they
   cancel when the board is at an even temperature.
@@ -242,9 +256,16 @@ That's 42 test points: 12 red, 12 yellow, 16 white, 1 orange and 1 black. Coil p
   opposite layers.
 - Vias are allowed in contact traces (they're copper too), but keep them out of the ZERO pour except for its
   stitching vias.
-- Each outer column of socket pins (NC and NO) faces its own pole rows, so those traces run straight out. The
-  middle (COM) column's traces leave through the 0.200 in channels between columns, to the nearest side: P1–P3 COM
-  (pins 6, 9, 12) to the left, P4–P6 COM (pins 15, 18, 21) to the right. Pins 2 and 3 get pads but no traces.
+- **Inside the socket's pin field.** Pads in the same column are only 0.025–0.035 in apart (rows 0.100–0.110 in
+  apart, 0.075 in pads), so no trace passes between them. Between columns there's a 0.125 in channel, enough for
+  four traces at 0.012 / 0.012 in on each layer.
+  - The outer columns (NC and NO pins) face their own pole rows: their traces run straight out sideways.
+  - The middle column (COM pins) goes to the nearest side: P1–P3 COM (pins 6, 9, 12) to the left, P4–P6 COM (pins
+    15, 18, 21) to the right. Each COM trace runs along its channel and leaves the pin field at the end: P3 and P6
+    COM (pins 12 and 21, row 6 and row 5) upwards, past row 6; P1, P2, P4 and P5 COM downwards, past row 1, then
+    out to their rows between row 1 and the coil row, clear of the stud holes. That's at most four traces in any
+    channel.
+  - Pins 2 and 3 get pads but no traces.
 
 ### 2.6 ZERO bar
 
@@ -269,7 +290,7 @@ The ZERO bar is copper on the board, not a separate wire:
   aren't on rows P1–P4).
 - "AZ420 8 / 9 / 10" under the P4 NC / COM / NO test points (pins 14 / 15 / 16), and "AZ420: bottom rows" with an
   arrow at the coil end of the socket.
-- The socket outline (1.390 × 0.750 in) with pin 1 marked; "COIL +" and "COIL −"; "ZERO" and "F S S F" at the bar;
+- The socket outline (X 3.321–4.071, Y 1.050–2.440) with pin 1 marked; "COIL +" and "COIL −"; "ZERO" and "F S S F" at the bar;
   "SENSE HI" and "SENSE LO" by J2 and J3, with "to 3458A HI / LO".
 - Board name and revision, e.g. "RelaySorter5440 relay jig rev A", in a clear area such as the bottom-left
   (clear of H1).
@@ -278,6 +299,16 @@ The ZERO bar is copper on the board, not a separate wire:
 
 - Wash off all flux after soldering. Flux residue causes leakage and thermal EMF at these levels.
 - Seat a relay in the socket while soldering its tails: they float in the socket body (TE's caution on PC sockets).
+
+### 2.9 Files to produce
+
+- Gerber files (RS-274X or X2): top and bottom copper, top and bottom solder mask, top silkscreen, and the board
+  outline (including the 3770 D cut-outs).
+- Excellon drill files, with the plated holes (socket tails, test points, vias) and the non-plated holes (H1–H8)
+  in separate files, and a drill table giving each finished size.
+- An IPC-D-356 netlist so the fab can test for opens and shorts.
+- A PDF of each layer and an assembly drawing showing where each test point colour goes (§2.3), for checking the
+  layout against this section.
 
 ## 3. Bill of materials
 
@@ -405,8 +436,8 @@ This assumes the custom PCB (item 3, design TBD).
 1. **Custom PCB** (item 3): lay out the board to §2, then order it. Before the
    layout is final, check on a real 27E630 which tail is which pin, and plug a real AZ420 into it: it should
    seat at the coil end, with its pins 8, 9 and 10 on socket positions 14, 15 and 16. If it doesn't fit, add a
-   27E342 2-pole socket to the board for the AZ420. Also check whether a seated relay's mounting stud comes through
-   the bottom of the socket; if it does, add the clearance hole §2.4 leaves room for.
+   27E342 2-pole socket to the board for the AZ420. (The relay's mounting stud needs no check: the board has holes
+   for it either way, §2.4.)
 
 ## 6. DigiKey BOM
 
