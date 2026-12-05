@@ -3,4 +3,4 @@
 # which is only 0.22 mm wide, so it cannot also keep the 0.25 mm hole clearance from that pin's drill.
 (rule "J1 sense tabs touch their own pin ring"
   (condition "A.memberOfFootprint('J1') && B.memberOfFootprint('J1')")
-  (constraint hole_clearance (min 0)))
+  (constraint hole_clearance (min 0mm)))
