@@ -30,6 +30,9 @@ public sealed class Bench(AppSettings settings, Hp3458a dmm, Keithley2401 smu, R
     public IBenchObserver Observer => observer;
     public Operator Op => op;
 
+    /// <summary>True on the simulated bench: results from it must not change relays.json.</summary>
+    public bool Simulated { get; init; }
+
     /// <summary>Thermal offset of the leads and meter, from the zero step (V). NaN until measured.</summary>
     public double LeadOffsetV { get; set; } = double.NaN;
     public DateTime? LeadOffsetTime { get; set; }

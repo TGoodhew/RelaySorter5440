@@ -144,7 +144,7 @@ public static class Program
 
         op.Good($"Ready: 3458A DCV 100 mV; 2401 {s.TestCurrentA * 1e3:0.###} mA at ≤{smu.ComplianceV * 1e3:0.###} mV; " +
                 $"DP832 CH{s.CoilChannel} coil supply (limit {s.CoilCurrentLimitA:0.###} A, OVP {s.CoilOvpV:0.#} V), output OFF.");
-        return new Bench(s, dmm, smu, sup, observer, op);
+        return new Bench(s, dmm, smu, sup, observer, op) { Simulated = simulate };
     }
 
     private static void CheckIdentity(Operator op, string expected, string resource, string id, bool ok)
@@ -157,11 +157,12 @@ public static class Program
 
     // ------------------------------------------------------------------ menu
 
-    private enum MenuItem { TestFull, TestQuick, Zero, Probe, Rank, Settings, Quit }
+    private enum MenuItem { TestFull, TestQuick, Zero, Probe, PinCheck, Rank, Settings, Quit }
 
     private static void Menu(Bench bench, ResultFiles files, RelayCatalog catalog, AppSettings s, string settingsPath, string resultsRoot)
     {
         var op = bench.Op;
+        var pinCheckOffered = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         while (true)
         {
             AnsiConsole.WriteLine();
@@ -174,6 +175,7 @@ public static class Program
                 MenuItem.TestQuick => "Test a relay — Quick (exercise, pull-in, cycling)",
                 MenuItem.Zero => "Lead zero (copper shorting bar)",
                 MenuItem.Probe => "Probe (live open/closed, map pins)",
+                MenuItem.PinCheck => "Check pin map (confirm relays.json against a relay)",
                 MenuItem.Rank => "Ranking and best set for the 5440B",
                 MenuItem.Settings => "Show settings (limits, timing)",
                 _ => "Quit",
@@ -187,6 +189,7 @@ public static class Program
                         var plan = item == MenuItem.TestFull ? Plan.Full : Plan.Quick;
                         var relay = PickRelay(op, catalog, s);
                         if (relay is null) break;
+                        OfferPinCheck(bench, catalog, relay.Type, pinCheckOffered);
                         if (plan == Plan.Full && (double.IsNaN(bench.LeadOffsetV) || DateTime.Now - bench.LeadOffsetTime > TimeSpan.FromHours(2)))
                         {
                             if (op.Confirm("The EMF readings need a recent lead zero. Do it now?")) BenchTools.Zero(bench);
@@ -198,6 +201,10 @@ public static class Program
                         var t = op.Choose("Coil voltage for which relay type?", catalog.Types, x => $"{x.Id} ({x.CoilVolts} V)");
                         BenchTools.Probe(bench, t);
                         break;
+                    case MenuItem.PinCheck:
+                        var pt = op.Choose("Check the pin map of which relay type?", catalog.Types, PinMapLabel);
+                        new PinCheck(bench, catalog).Run(pt);
+                        break;
                     case MenuItem.Rank: RankAndWrite(s, catalog, resultsRoot, op); break;
                     case MenuItem.Settings: ShowSettings(s, settingsPath); break;
                     case MenuItem.Quit: return;
@@ -206,6 +213,30 @@ public static class Program
             catch (RelaySkippedException) { /* back to the menu */ }
             catch (QuitRequestedException) { op.Info("Back to the menu. Coil supply and 2401 are off."); bench.SafeOff(); }
         }
+    }
+
+    private static string PinMapLabel(RelayType t) =>
+        $"{t.Id}: " + (t.PinsChecked is { Length: > 0 } when ? $"checked {when}"
+            : t.Pins is not null ? "from the datasheet, not checked yet"
+            : t.FramePins is not null ? "fitted poles not found yet"
+            : "no pin map");
+
+    /// <summary>
+    /// Before the first test of a type in this session, offers to check its pin map if relays.json doesn't say it
+    /// has been confirmed on a relay. Asks once per type per session.
+    /// </summary>
+    private static void OfferPinCheck(Bench bench, RelayCatalog catalog, RelayType type, HashSet<string> offered)
+    {
+        if (type.PinsChecked is { Length: > 0 } || !offered.Add(type.Id)) return;
+        if (type.Pins is null && type.FramePins is null) return; // nothing to check against: prompts give pole numbers only
+        var op = bench.Op;
+        op.Warn(type.Pins is null
+            ? $"relays.json doesn't know which pins the {type.Id}'s poles are on yet, so the prompts will give pole numbers only."
+            : $"The {type.Id} pin map in relays.json is from the datasheet and hasn't been confirmed on a relay yet.");
+        var check = op.Choose("Check the pin map first?", [true, false], b => b
+            ? "Check it now, with a spare relay or one that has already been tested (the check energises the coil)"
+            : "Carry on without checking");
+        if (check) new PinCheck(bench, catalog).Run(type);
     }
 
     private static RelayUnderTest? PickRelay(Operator op, RelayCatalog catalog, AppSettings s)
@@ -303,11 +334,13 @@ public static class Program
     private static void AutoScript(Bench bench, ResultFiles files, RelayCatalog catalog, AppSettings s, string resultsRoot)
     {
         BenchTools.Zero(bench);
+        new PinCheck(bench, catalog).Run(catalog.Find("AZ431-4C")!);
+        new PinCheck(bench, catalog).Run(catalog.Find("R10-6C")!);
         var plan = new (string Unit, string Des, Plan Plan)[]
         {
             (s.PatientUnit, "A6K6", Plan.Full), (s.DonorUnit, "A6K6", Plan.Full),
             (s.PatientUnit, "A4K3", Plan.Quick), (s.DonorUnit, "A4K3", Plan.Quick),
-            (s.PatientUnit, "A4K11", Plan.Full), (s.DonorUnit, "A4K11", Plan.Quick),
+            (s.PatientUnit, "A7K1", Plan.Full), (s.DonorUnit, "A7K1", Plan.Quick),
         };
         foreach (var (unit, des, p) in plan)
             new RelayTest(bench, files).Run(new RelayUnderTest(unit, des, catalog.TypeAt(des)!), p);

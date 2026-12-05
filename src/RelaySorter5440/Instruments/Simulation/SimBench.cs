@@ -11,6 +11,8 @@ public interface IBenchObserver
 {
     void RelayInserted(string label, RelayType type);
     void LeadsOn(int pole, Side side);
+    /// <summary>The 2401 leads on two socket pins (pin check).</summary>
+    void LeadsOnPins(string pinA, string pinB);
     void LeadsOnZeroBar();
     void LeadsOff();
 }
@@ -19,6 +21,7 @@ public sealed class NullBenchObserver : IBenchObserver
 {
     public void RelayInserted(string label, RelayType type) { }
     public void LeadsOn(int pole, Side side) { }
+    public void LeadsOnPins(string pinA, string pinB) { }
     public void LeadsOnZeroBar() { }
     public void LeadsOff() { }
 }
@@ -96,6 +99,8 @@ public sealed class SimBench : IBenchObserver
     private Side _side;
     private bool _zeroBar;
     private bool _leadsOn;
+    private bool _noPath;                 // leads on two pins that no contact joins
+    private List<PolePins> _layout = [];  // where the inserted relay's poles really are
 
     public const double LeadOffsetV = 0.18e-6;
     public const double LeadOhms = 0.06;
@@ -110,19 +115,52 @@ public sealed class SimBench : IBenchObserver
 
     public void RelayInserted(string label, RelayType type)
     {
-        if (!_relays.TryGetValue(label, out var r))
+        var key = $"{label}|{type.Id}"; // the same label (e.g. "spare") can be used for relays of different types
+        if (!_relays.TryGetValue(key, out var r))
         {
             r = new SimRelay(type, label.GetHashCode(StringComparison.OrdinalIgnoreCase) ^ 5440);
-            _relays[label] = r;
+            _relays[key] = r;
         }
         _relay = r;
+        _layout = Layout(type);
         _leadsOn = false;
         UpdateCoil();
     }
 
-    public void LeadsOn(int pole, Side side) { _pole = pole; _side = side; _zeroBar = false; _leadsOn = true; }
-    public void LeadsOnZeroBar() { _zeroBar = true; _leadsOn = true; }
-    public void LeadsOff() { _leadsOn = false; _zeroBar = false; }
+    /// <summary>
+    /// The simulated relay's real pin layout: its pins if listed; otherwise its frame positions with every third one
+    /// left empty (a 6-pole frame with 4 poles fitted has P3 and P6 empty).
+    /// </summary>
+    private static List<PolePins> Layout(RelayType t)
+    {
+        if (t.Pins is { } pins) return pins;
+        if (t.FramePins is { } frame)
+        {
+            var fitted = frame.Where((_, i) => i % 3 != 2).ToList();
+            return fitted.Count == t.Poles ? fitted : frame.Take(t.Poles).ToList();
+        }
+        return [];
+    }
+
+    public void LeadsOn(int pole, Side side) { _pole = pole; _side = side; _zeroBar = false; _noPath = false; _leadsOn = true; }
+
+    public void LeadsOnPins(string pinA, string pinB)
+    {
+        _zeroBar = false;
+        _leadsOn = true;
+        _noPath = true;
+        for (var i = 0; i < _layout.Count; i++)
+        {
+            var p = _layout[i];
+            var other = p.Com == pinA ? pinB : p.Com == pinB ? pinA : null;
+            if (other is null) continue;
+            if (other == p.Nc) { _pole = i + 1; _side = Side.NC; _noPath = false; }
+            else if (other == p.No) { _pole = i + 1; _side = Side.NO; _noPath = false; }
+        }
+    }
+
+    public void LeadsOnZeroBar() { _zeroBar = true; _noPath = false; _leadsOn = true; }
+    public void LeadsOff() { _leadsOn = false; _zeroBar = false; _noPath = false; }
 
     internal void SetCoil(double volts, bool on)
     {
@@ -162,7 +200,7 @@ public sealed class SimBench : IBenchObserver
     {
         if (!_leadsOn) return null;
         if (_zeroBar) return 0.00002;
-        if (_relay is null) return null;
+        if (_relay is null || _noPath) return null;
         return _relay.IsMade(_side) ? _relay.Resistance(_pole, _side) : null;
     }
 
