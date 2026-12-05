@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <Version>1.0.0</Version>
+    <Company>The Schnauzer Group LLC</Company>
+    <Product>RelaySorter5440</Product>
+    <Description>Fluke 5440 relay contact tester and sorter (HP 3458A + Keithley 2401 + Rigol DP832)</Description>
+    <!-- NI-VISA.NET is installed as x64 and x86; build for x64 so the 64-bit VISA is used. -->
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="IviFoundation.Visa" Version="8.0.2" />
+    <PackageReference Include="NationalInstruments.Visa" Version="25.5.0.13" />
+    <PackageReference Include="Spectre.Console" Version="0.57.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="relays.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

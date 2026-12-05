@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="930" viewBox="0 0 1480 930" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
+<rect width="1480" height="930" fill="#ffffff"/>
+<text x="40" y="42" font-size="26" font-weight="bold" fill="#222" text-anchor="start">Test jig and lead zero</text>
+<rect x="40" y="80" width="820" height="600" rx="14" fill="#f7f1e6" stroke="#8a6d3b" stroke-width="2.5"/>
+<text x="60" y="112" font-size="17" font-weight="bold" fill="#222" text-anchor="start">Suggested jig (one per relay family, or one with several sockets)</text>
+<rect x="340" y="160" width="220" height="330" rx="10" fill="#dfe6ee" stroke="#40484f" stroke-width="2"/>
+<text x="450" y="182" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">relay socket</text>
+<text x="450" y="200" font-size="11" font-weight="normal" fill="#666" text-anchor="middle">(spare 5440 socket or the gold receptacles)</text>
+<path d="M 380 230 H 210" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="380" cy="230" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="190" cy="230" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="170" y="235" font-size="13" font-weight="bold" fill="#222" text-anchor="end">P1 COM</text>
+<path d="M 520 222 H 616" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520" cy="222" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="630" cy="222" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="648" y="227" font-size="13" font-weight="bold" fill="#222" text-anchor="start">P1 NC</text>
+<path d="M 520 238 H 726" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520" cy="238" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="740" cy="238" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="758" y="243" font-size="13" font-weight="bold" fill="#222" text-anchor="start">P1 NO</text>
+<path d="M 380 272 H 210" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="380" cy="272" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="190" cy="272" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="170" y="277" font-size="13" font-weight="bold" fill="#222" text-anchor="end">P2 COM</text>
+<path d="M 520 264 H 616" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520" cy="264" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="630" cy="264" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="648" y="269" font-size="13" font-weight="bold" fill="#222" text-anchor="start">P2 NC</text>
+<path d="M 520 280 H 726" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520" cy="280" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="740" cy="280" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="758" y="285" font-size="13" font-weight="bold" fill="#222" text-anchor="start">P2 NO</text>
+<path d="M 380 314 H 210" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="380" cy="314" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="190" cy="314" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="170" y="319" font-size="13" font-weight="bold" fill="#222" text-anchor="end">P3 COM</text>
+<path d="M 520 306 H 616" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520" cy="306" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="630" cy="306" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="648" y="311" font-size="13" font-weight="bold" fill="#222" text-anchor="start">P3 NC</text>
+<path d="M 520 322 H 726" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520" cy="322" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="740" cy="322" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="758" y="327" font-size="13" font-weight="bold" fill="#222" text-anchor="start">P3 NO</text>
+<path d="M 380 356 H 210" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="380" cy="356" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="190" cy="356" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="170" y="361" font-size="13" font-weight="bold" fill="#222" text-anchor="end">P4 COM</text>
+<path d="M 520 348 H 616" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520" cy="348" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="630" cy="348" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="648" y="353" font-size="13" font-weight="bold" fill="#222" text-anchor="start">P4 NC</text>
+<path d="M 520 364 H 726" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520" cy="364" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="740" cy="364" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="758" y="369" font-size="13" font-weight="bold" fill="#222" text-anchor="start">P4 NO</text>
+<path d="M 380 398 H 210" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="380" cy="398" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="190" cy="398" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="170" y="403" font-size="13" font-weight="bold" fill="#222" text-anchor="end">P5 COM</text>
+<path d="M 520 390 H 616" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520" cy="390" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="630" cy="390" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="648" y="395" font-size="13" font-weight="bold" fill="#222" text-anchor="start">P5 NC</text>
+<path d="M 520 406 H 726" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520" cy="406" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="740" cy="406" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="758" y="411" font-size="13" font-weight="bold" fill="#222" text-anchor="start">P5 NO</text>
+<path d="M 380 440 H 210" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="380" cy="440" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="190" cy="440" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="170" y="445" font-size="13" font-weight="bold" fill="#222" text-anchor="end">P6 COM</text>
+<path d="M 520 432 H 616" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520" cy="432" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="630" cy="432" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="648" y="437" font-size="13" font-weight="bold" fill="#222" text-anchor="start">P6 NC</text>
+<path d="M 520 448 H 726" fill="none" stroke="#b08d57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520" cy="448" r="5" fill="#555" stroke="#fff" stroke-width="1.5"/>
+<circle cx="740" cy="448" r="12" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="758" y="453" font-size="13" font-weight="bold" fill="#222" text-anchor="start">P6 NO</text>
+<path d="M 420 490 V 550 H 370" fill="none" stroke="#f28c28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 480 490 V 550 H 530" fill="none" stroke="#1f6fd1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="370" cy="550" r="12" fill="#f28c28"/>
+<circle cx="530" cy="550" r="12" fill="#1f6fd1"/>
+<text x="352" y="584" font-size="13" font-weight="bold" fill="#f28c28" text-anchor="start">coil +</text>
+<text x="512" y="584" font-size="13" font-weight="bold" fill="#1f6fd1" text-anchor="start">coil −</text>
+<rect x="80" y="550" width="200" height="22" rx="3" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="80" y="600" font-size="14" font-weight="bold" fill="#8a4b16" text-anchor="start">copper ZERO bar</text>
+<text x="340" y="600" font-size="12" font-weight="normal" fill="#666" text-anchor="start">Pin posts: copper (or gold) so the BLACK and RED pairs clip on cleanly.</text>
+<text x="340" y="617" font-size="12" font-weight="normal" fill="#666" text-anchor="start">Wire each socket pin to a post labelled by pole, from the relay's datasheet</text>
+<text x="340" y="634" font-size="12" font-weight="normal" fill="#666" text-anchor="start">pinout; the app's Probe mode will confirm which post is NC and NO.</text>
+<text x="340" y="651" font-size="12" font-weight="normal" fill="#666" text-anchor="start">Short, same-metal wires; mount the board on standoffs, away from airflow.</text>
+<text x="900" y="110" font-size="20" font-weight="bold" fill="#222" text-anchor="start">Lead zero (menu: Lead zero)</text>
+<rect x="940" y="300" width="440" height="30" rx="4" fill="#c87533" stroke="#8a4b16" stroke-width="2"/>
+<text x="1160" y="362" font-size="14" font-weight="bold" fill="#8a4b16" text-anchor="middle">copper ZERO bar</text>
+<path d="M 980 170 V 302" fill="none" stroke="#d62828" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="974" y="306" width="12" height="18" rx="3" fill="#d62828" stroke="#fff" stroke-width="1.5"/><text x="980" y="301" font-size="11" font-weight="bold" fill="#d62828" text-anchor="middle"></text>
+<text x="980" y="160" font-size="13" font-weight="bold" fill="#d62828" text-anchor="middle">2401 HI</text>
+<path d="M 1090 170 V 302" fill="none" stroke="#e76f51" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1084" y="306" width="12" height="18" rx="3" fill="#e76f51" stroke="#fff" stroke-width="1.5"/><text x="1090" y="301" font-size="11" font-weight="bold" fill="#e76f51" text-anchor="middle"></text>
+<text x="1090" y="160" font-size="13" font-weight="bold" fill="#e76f51" text-anchor="middle">3458A HI</text>
+<path d="M 1230 170 V 302" fill="none" stroke="#5c5c5c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1224" y="306" width="12" height="18" rx="3" fill="#5c5c5c" stroke="#fff" stroke-width="1.5"/><text x="1230" y="301" font-size="11" font-weight="bold" fill="#5c5c5c" text-anchor="middle"></text>
+<text x="1230" y="160" font-size="13" font-weight="bold" fill="#5c5c5c" text-anchor="middle">3458A LO</text>
+<path d="M 1340 170 V 302" fill="none" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1334" y="306" width="12" height="18" rx="3" fill="#1d1d1d" stroke="#fff" stroke-width="1.5"/><text x="1340" y="301" font-size="11" font-weight="bold" fill="#1d1d1d" text-anchor="middle"></text>
+<text x="1340" y="160" font-size="13" font-weight="bold" fill="#1d1d1d" text-anchor="middle">2401 LO</text>
+<text x="900" y="420" font-size="15" font-weight="normal" fill="#222" text-anchor="start">All four clips on the bar, sense clips between the force clips.</text>
+<text x="900" y="440" font-size="15" font-weight="normal" fill="#222" text-anchor="start">Wait a minute or two after handling them, then run Lead zero:</text>
+<text x="900" y="460" font-size="15" font-weight="normal" fill="#222" text-anchor="start">  • 2401 at 0 A: the 3458A reads the leads' own thermal offset</text>
+<text x="900" y="480" font-size="15" font-weight="normal" fill="#222" text-anchor="start">    (NPLC 100). This is subtracted from every EMF reading.</text>
+<text x="900" y="500" font-size="15" font-weight="normal" fill="#222" text-anchor="start">  • ±1 mA reversal: the bar should read a few µΩ. Over 1 mΩ</text>
+<text x="900" y="520" font-size="15" font-weight="normal" fill="#222" text-anchor="start">    means a sense and force clip are swapped or loose.</text>
+<text x="900" y="540" font-size="15" font-weight="normal" fill="#222" text-anchor="start">Redo it every couple of hours, or if the room temperature moves;</text>
+<text x="900" y="560" font-size="15" font-weight="normal" fill="#222" text-anchor="start">the app asks before a Full test if it is over 2 hours old.</text>
+<text x="40" y="735" font-size="20" font-weight="bold" fill="#222" text-anchor="start">Order of the phases (Full plan) — and why</text>
+<text x="40" y="770" font-size="15" font-weight="normal" fill="#222" text-anchor="start">1  As-found NC, all poles: before the coil has ever been energised, so a contact film is measured before anything breaks it.</text>
+<text x="40" y="790" font-size="15" font-weight="normal" fill="#222" text-anchor="start">2  First closure, as-found NO, all poles: the coil stays on from here.</text>
+<text x="40" y="810" font-size="15" font-weight="normal" fill="#222" text-anchor="start">3  Hot thermal EMF, NO contacts: after 3 minutes of coil heating (the condition inside the 5440B).</text>
+<text x="40" y="830" font-size="15" font-weight="normal" fill="#222" text-anchor="start">4  Exercise: 200 on/off cycles with no current in the contacts.   5  Pull-in / drop-out on one NO contact.</text>
+<text x="40" y="850" font-size="15" font-weight="normal" fill="#222" text-anchor="start">6  Repeatability: 20 fresh closures per contact (NC and NO). The worst closure, not the average, decides pass/fail.</text>
+</svg>

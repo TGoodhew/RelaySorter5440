@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="960" viewBox="0 0 1480 960" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
+<rect width="1480" height="960" fill="#ffffff"/>
+<text x="40" y="42" font-size="26" font-weight="bold" fill="#222" text-anchor="start">Contact hookup — 4-wire, dry circuit, one contact at a time</text>
+<text x="40" y="80" font-size="20" font-weight="bold" fill="#222" text-anchor="start">1  NC contact: coil OFF</text>
+<rect x="40" y="105" width="175" height="125" rx="8" fill="#f4f6f8" stroke="#40484f" stroke-width="2"/><text x="52" y="129" font-size="16" font-weight="bold" fill="#222" text-anchor="start">Keithley 2401</text><text x="52" y="151" font-size="13" font-weight="normal" fill="#666" text-anchor="start">force: ±1 mA</text>
+<text x="52" y="169" font-size="13" font-weight="normal" fill="#666" text-anchor="start">compliance 20 mV</text>
+<text x="52" y="187" font-size="13" font-weight="normal" fill="#666" text-anchor="start">2-wire (RSEN OFF)</text>
+<circle cx="215" cy="150" r="7" fill="#d62828" stroke="#fff" stroke-width="1.5"/><text x="205" y="155" font-size="13" font-weight="bold" fill="#d62828" text-anchor="end">HI</text>
+<circle cx="215" cy="200" r="7" fill="#1d1d1d" stroke="#fff" stroke-width="1.5"/><text x="205" y="205" font-size="13" font-weight="bold" fill="#1d1d1d" text-anchor="end">LO</text>
+<rect x="40" y="455" width="175" height="125" rx="8" fill="#f4f6f8" stroke="#40484f" stroke-width="2"/><text x="52" y="479" font-size="16" font-weight="bold" fill="#222" text-anchor="start">HP 3458A</text><text x="52" y="501" font-size="13" font-weight="normal" fill="#666" text-anchor="start">sense: DCV 100 mV</text>
+<text x="52" y="519" font-size="13" font-weight="normal" fill="#666" text-anchor="start">NPLC 10 / 100</text>
+<text x="52" y="537" font-size="13" font-weight="normal" fill="#666" text-anchor="start">front terminals</text>
+<circle cx="215" cy="500" r="7" fill="#e76f51" stroke="#fff" stroke-width="1.5"/><text x="205" y="505" font-size="13" font-weight="bold" fill="#e76f51" text-anchor="end">HI</text>
+<circle cx="215" cy="550" r="7" fill="#5c5c5c" stroke="#fff" stroke-width="1.5"/><text x="205" y="555" font-size="13" font-weight="bold" fill="#5c5c5c" text-anchor="end">LO</text>
+<rect x="350" y="290" width="230" height="200" rx="10" fill="#eef3f8" stroke="#40484f" stroke-width="2"/>
+<text x="465.0" y="312" font-size="13" font-weight="bold" fill="#666" text-anchor="middle">relay — one pole (n)</text>
+<path d="M 350 390 H 298" fill="none" stroke="#b08d57" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M 580 330 H 632" fill="none" stroke="#b08d57" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M 580 450 H 632" fill="none" stroke="#b08d57" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="320" y="368" font-size="13" font-weight="bold" fill="#222" text-anchor="middle">COM</text>
+<text x="610" y="308" font-size="13" font-weight="bold" fill="#222" text-anchor="middle">NC</text>
+<text x="610" y="484" font-size="13" font-weight="bold" fill="#222" text-anchor="middle">NO</text>
+<path d="M 350 390 H 372" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="372" cy="390" r="4" fill="#222" stroke="#222" stroke-width="1.5"/>
+<path d="M 550 330 H 580" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 550 450 H 580" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 550 322 V 338" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 550 442 V 458" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 372 390 L 546 339" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="405" y="530" width="120" height="40" rx="6" fill="#fff4e6" stroke="#f28c28" stroke-width="2"/>
+<text x="465" y="556" font-size="14" font-weight="bold" fill="#f28c28" text-anchor="middle">coil</text>
+<path d="M 465 530 L 465 490 " fill="none" stroke="#f28c28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M 465 490 L 459.0 367.5" fill="none" stroke="#f28c28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="320" y="640" width="300" height="80" rx="8" fill="#f4f6f8" stroke="#40484f" stroke-width="2"/><text x="332" y="664" font-size="16" font-weight="bold" fill="#222" text-anchor="start">DP832 CH1: 0 V (coil off)</text><text x="332" y="686" font-size="13" font-weight="normal" fill="#666" text-anchor="start">steps 0 V ↔ 4.5 V · 0.25 A limit · OVP 6 V</text>
+<path d="M 430 570 V 640" fill="none" stroke="#f28c28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 500 570 V 640" fill="none" stroke="#1f6fd1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="423" y="612" font-size="18" font-weight="bold" fill="#f28c28" text-anchor="end">+</text>
+<text x="508" y="612" font-size="18" font-weight="bold" fill="#1f6fd1" text-anchor="start">−</text>
+<path d="M 215 150 H 265 V 390 H 300" fill="none" stroke="#d62828" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 215 500 H 332 V 394" fill="none" stroke="#e76f51" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="294" y="381" width="12" height="18" rx="3" fill="#d62828" stroke="#fff" stroke-width="1.5"/><text x="300" y="376" font-size="11" font-weight="bold" fill="#d62828" text-anchor="middle">F</text>
+<rect x="326" y="381" width="12" height="18" rx="3" fill="#e76f51" stroke="#fff" stroke-width="1.5"/><text x="332" y="376" font-size="11" font-weight="bold" fill="#e76f51" text-anchor="middle">S</text>
+<path d="M 215 200 H 248 V 250 H 670 V 330 H 630" fill="none" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 215 550 H 232 V 270 H 652 V 348 H 598 V 334" fill="none" stroke="#5c5c5c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="624" y="321" width="12" height="18" rx="3" fill="#1d1d1d" stroke="#fff" stroke-width="1.5"/><text x="630" y="316" font-size="11" font-weight="bold" fill="#1d1d1d" text-anchor="middle">F</text>
+<rect x="592" y="321" width="12" height="18" rx="3" fill="#5c5c5c" stroke="#fff" stroke-width="1.5"/><text x="598" y="316" font-size="11" font-weight="bold" fill="#5c5c5c" text-anchor="middle">S</text>
+<line x1="740" y1="70" x2="740" y2="740" stroke="#ccc" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="765" y="80" font-size="20" font-weight="bold" fill="#222" text-anchor="start">2  NO contact: coil ON</text>
+<rect x="765" y="105" width="175" height="125" rx="8" fill="#f4f6f8" stroke="#40484f" stroke-width="2"/><text x="777" y="129" font-size="16" font-weight="bold" fill="#222" text-anchor="start">Keithley 2401</text><text x="777" y="151" font-size="13" font-weight="normal" fill="#666" text-anchor="start">force: ±1 mA</text>
+<text x="777" y="169" font-size="13" font-weight="normal" fill="#666" text-anchor="start">compliance 20 mV</text>
+<text x="777" y="187" font-size="13" font-weight="normal" fill="#666" text-anchor="start">2-wire (RSEN OFF)</text>
+<circle cx="940" cy="150" r="7" fill="#d62828" stroke="#fff" stroke-width="1.5"/><text x="930" y="155" font-size="13" font-weight="bold" fill="#d62828" text-anchor="end">HI</text>
+<circle cx="940" cy="200" r="7" fill="#1d1d1d" stroke="#fff" stroke-width="1.5"/><text x="930" y="205" font-size="13" font-weight="bold" fill="#1d1d1d" text-anchor="end">LO</text>
+<rect x="765" y="455" width="175" height="125" rx="8" fill="#f4f6f8" stroke="#40484f" stroke-width="2"/><text x="777" y="479" font-size="16" font-weight="bold" fill="#222" text-anchor="start">HP 3458A</text><text x="777" y="501" font-size="13" font-weight="normal" fill="#666" text-anchor="start">sense: DCV 100 mV</text>
+<text x="777" y="519" font-size="13" font-weight="normal" fill="#666" text-anchor="start">NPLC 10 / 100</text>
+<text x="777" y="537" font-size="13" font-weight="normal" fill="#666" text-anchor="start">front terminals</text>
+<circle cx="940" cy="500" r="7" fill="#e76f51" stroke="#fff" stroke-width="1.5"/><text x="930" y="505" font-size="13" font-weight="bold" fill="#e76f51" text-anchor="end">HI</text>
+<circle cx="940" cy="550" r="7" fill="#5c5c5c" stroke="#fff" stroke-width="1.5"/><text x="930" y="555" font-size="13" font-weight="bold" fill="#5c5c5c" text-anchor="end">LO</text>
+<rect x="1075" y="290" width="230" height="200" rx="10" fill="#eef3f8" stroke="#40484f" stroke-width="2"/>
+<text x="1190.0" y="312" font-size="13" font-weight="bold" fill="#666" text-anchor="middle">relay — one pole (n)</text>
+<path d="M 1075 390 H 1023" fill="none" stroke="#b08d57" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M 1305 330 H 1357" fill="none" stroke="#b08d57" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M 1305 450 H 1357" fill="none" stroke="#b08d57" stroke-width="7" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="1045" y="368" font-size="13" font-weight="bold" fill="#222" text-anchor="middle">COM</text>
+<text x="1335" y="308" font-size="13" font-weight="bold" fill="#222" text-anchor="middle">NC</text>
+<text x="1335" y="484" font-size="13" font-weight="bold" fill="#222" text-anchor="middle">NO</text>
+<path d="M 1075 390 H 1097" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1097" cy="390" r="4" fill="#222" stroke="#222" stroke-width="1.5"/>
+<path d="M 1275 330 H 1305" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1275 450 H 1305" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1275 322 V 338" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1275 442 V 458" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1097 390 L 1271 441" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1130" y="530" width="120" height="40" rx="6" fill="#fff4e6" stroke="#f28c28" stroke-width="2"/>
+<text x="1190" y="556" font-size="14" font-weight="bold" fill="#f28c28" text-anchor="middle">coil</text>
+<path d="M 1190 530 L 1190 490 " fill="none" stroke="#f28c28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M 1190 490 L 1184.0 418.5" fill="none" stroke="#f28c28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="1045" y="640" width="300" height="80" rx="8" fill="#fff4e6" stroke="#40484f" stroke-width="2"/><text x="1057" y="664" font-size="16" font-weight="bold" fill="#222" text-anchor="start">DP832 CH1: 4.5 V (coil ON)</text><text x="1057" y="686" font-size="13" font-weight="normal" fill="#666" text-anchor="start">steps 0 V ↔ 4.5 V · 0.25 A limit · OVP 6 V</text>
+<path d="M 1155 570 V 640" fill="none" stroke="#f28c28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1225 570 V 640" fill="none" stroke="#1f6fd1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1148" y="612" font-size="18" font-weight="bold" fill="#f28c28" text-anchor="end">+</text>
+<text x="1233" y="612" font-size="18" font-weight="bold" fill="#1f6fd1" text-anchor="start">−</text>
+<path d="M 940 150 H 990 V 390 H 1025" fill="none" stroke="#d62828" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 940 500 H 1057 V 394" fill="none" stroke="#e76f51" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1019" y="381" width="12" height="18" rx="3" fill="#d62828" stroke="#fff" stroke-width="1.5"/><text x="1025" y="376" font-size="11" font-weight="bold" fill="#d62828" text-anchor="middle">F</text>
+<rect x="1051" y="381" width="12" height="18" rx="3" fill="#e76f51" stroke="#fff" stroke-width="1.5"/><text x="1057" y="376" font-size="11" font-weight="bold" fill="#e76f51" text-anchor="middle">S</text>
+<path d="M 940 200 H 973 V 250 H 1395 V 450 H 1355" fill="none" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 940 550 H 957 V 270 H 1377 V 470 H 1323 V 454" fill="none" stroke="#5c5c5c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1349" y="441" width="12" height="18" rx="3" fill="#1d1d1d" stroke="#fff" stroke-width="1.5"/><text x="1355" y="436" font-size="11" font-weight="bold" fill="#1d1d1d" text-anchor="middle">F</text>
+<rect x="1317" y="441" width="12" height="18" rx="3" fill="#5c5c5c" stroke="#fff" stroke-width="1.5"/><text x="1323" y="436" font-size="11" font-weight="bold" fill="#5c5c5c" text-anchor="middle">S</text>
+<path d="M 40 790 H 86" fill="none" stroke="#d62828" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="96" y="795" font-size="14" font-weight="normal" fill="#222" text-anchor="start">2401 HI — force</text>
+<path d="M 280 790 H 326" fill="none" stroke="#e76f51" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="336" y="795" font-size="14" font-weight="normal" fill="#222" text-anchor="start">3458A HI — sense</text>
+<path d="M 520 790 H 566" fill="none" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="576" y="795" font-size="14" font-weight="normal" fill="#222" text-anchor="start">2401 LO — force</text>
+<path d="M 760 790 H 806" fill="none" stroke="#5c5c5c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="816" y="795" font-size="14" font-weight="normal" fill="#222" text-anchor="start">3458A LO — sense</text>
+<path d="M 1000 790 H 1046" fill="none" stroke="#f28c28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1056" y="795" font-size="14" font-weight="normal" fill="#222" text-anchor="start">DP832 + to coil</text>
+<path d="M 1240 790 H 1286" fill="none" stroke="#1f6fd1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1296" y="795" font-size="14" font-weight="normal" fill="#222" text-anchor="start">DP832 − to coil</text>
+<text x="40" y="840" font-size="15" font-weight="normal" fill="#222" text-anchor="start">RED pair (2401 HI + 3458A HI) stays on the pole's COM pin. Only the BLACK pair moves between NC and NO.</text>
+<text x="40" y="860" font-size="15" font-weight="normal" fill="#222" text-anchor="start">Each sense clip (S) goes between its force clip (F) and the relay body, so the 3458A sees only the contact, not the clip resistance.</text>
+<text x="40" y="880" font-size="15" font-weight="normal" fill="#222" text-anchor="start">Resistance  R = (V₊ − V₋) / (I₊ − I₋): the thermal EMF cancels.</text>
+<text x="40" y="900" font-size="15" font-weight="normal" fill="#222" text-anchor="start">Thermal EMF = (V₊ + V₋) / 2 − lead zero: the resistive drop cancels.</text>
+<text x="40" y="920" font-size="15" font-weight="normal" fill="#222" text-anchor="start">Open contact: the 2401 hits its 20 mV compliance and the app records OPEN. The contact never sees more than 20 mV or 1 mA (dry circuit).</text>
+</svg>

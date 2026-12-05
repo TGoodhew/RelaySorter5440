@@ -1,0 +1,10 @@
+bin/
+obj/
+artifacts/
+results/
+TestResults/
+*.user
+.vs/
+.vscode/
+metadata.json
+settings.auto.json

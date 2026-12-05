@@ -1,0 +1,78 @@
+{
+  "_comment": [
+    "Relay types and the 5440B positions that use them, from the 5440B service manual parts lists",
+    "(Table 5-5 A4 Output, 5-8 A7 Preamp, 5-10 A6 Sample String, 5-13 A9 Ref/DAC Analog).",
+    "critical = low-level sense/divider/reference path inside an oven: the best (lowest thermal EMF) relays go here.",
+    "pins: optional. Fill in the socket pin numbers per pole from the relay datasheet (or map them with Probe mode)",
+    "and the hookup prompts will show them, e.g. { \"com\": \"5\", \"nc\": \"3\", \"no\": \"7\" }. Leave null to prompt by pole only.",
+    "This file is copied next to the exe; edit the copy in src/RelaySorter5440 and rebuild, or edit the output copy."
+  ],
+  "types": [
+    {
+      "id": "R10-6C",
+      "description": "P&B R10-E-5874-1, 6 Form C, 4.5 V coil (Fluke 602953)",
+      "poles": 6,
+      "form": "C",
+      "coilVolts": 4.5,
+      "pins": null,
+      "positions": [
+        { "ref": "A4K2", "critical": false },
+        { "ref": "A4K5", "critical": false },
+        { "ref": "A4K6", "critical": false },
+        { "ref": "A6K1", "critical": true },
+        { "ref": "A6K2", "critical": true },
+        { "ref": "A6K3", "critical": true },
+        { "ref": "A6K4", "critical": true },
+        { "ref": "A6K5", "critical": true },
+        { "ref": "A6K9", "critical": true },
+        { "ref": "A7K1", "critical": true },
+        { "ref": "A7K2", "critical": true },
+        { "ref": "A7K3", "critical": true },
+        { "ref": "A7K4", "critical": true },
+        { "ref": "A7K5", "critical": true },
+        { "ref": "A9K1", "critical": true },
+        { "ref": "A9K2", "critical": true }
+      ]
+    },
+    {
+      "id": "AZ431-4C",
+      "description": "Zettler AZ431-E-5551-2, 4 Form C, 4.5 V coil (Fluke 519405)",
+      "poles": 4,
+      "form": "C",
+      "coilVolts": 4.5,
+      "pins": null,
+      "positions": [
+        { "ref": "A4K1", "critical": false },
+        { "ref": "A4K8", "critical": false },
+        { "ref": "A6K6", "critical": true },
+        { "ref": "A6K7", "critical": true },
+        { "ref": "A6K8", "critical": true }
+      ]
+    },
+    {
+      "id": "AZ420-2C",
+      "description": "Zettler AZ-420-12-203, 2 Form C, 4.5 V coil (Fluke 514240)",
+      "poles": 2,
+      "form": "C",
+      "coilVolts": 4.5,
+      "pins": null,
+      "positions": [
+        { "ref": "A4K3", "critical": false },
+        { "ref": "A4K7", "critical": false },
+        { "ref": "A4K9", "critical": false },
+        { "ref": "A4K10", "critical": false }
+      ]
+    },
+    {
+      "id": "Reed-1A",
+      "description": "Reed PA111085-5, 1 Form A, 4.5 V coil (Fluke 424408)",
+      "poles": 1,
+      "form": "A",
+      "coilVolts": 4.5,
+      "pins": null,
+      "positions": [
+        { "ref": "A4K11", "critical": false }
+      ]
+    }
+  ]
+}
